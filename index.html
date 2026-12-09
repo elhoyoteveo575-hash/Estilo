@@ -101,7 +101,7 @@ var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){ret
 var M={users:{},cur:null,g:[]};try{M=JSON.parse(localStorage.getItem("estilo"))||M}catch(e){}
 var V={n:"splash",tab:"c",step:1,mode:"in",sheet:false,combo:null,busy:false,txt:""};
 var app=document.getElementById("app"),SMP=null;
-function save(){try{localStorage.setItem("estilo",JSON.stringify(M))}catch(e){toast("Sin espacio para guardar más fotos")}}
+function save(){try{localStorage.setItem("estilo",JSON.stringify(M))}catch(e){toast("Sin espacio para guardar más fotos")}cloudSync()}
 function U(){return M.users[M.cur]}
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 function hash(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(s)}}
@@ -126,7 +126,22 @@ function sheet(){var l=(M.g||[]).map(function(e){return '<button class="o" style
 return '<div class="ov" onclick="if(event.target===this){V.sheet=false;R()}"><div class="sh"><div style="width:26px;height:26px">'+GSVG+'</div><h2>Elige una cuenta de Google</h2><div class="opts">'+l+'</div><label>Nombre</label><input id="gn" placeholder="Tu nombre"><label>Correo de Gmail</label><input id="ge" type="email" placeholder="tucorreo@gmail.com"><button class="p" onclick="gLogin(document.getElementById(\'ge\').value,document.getElementById(\'gn\').value)">Continuar con Google</button><p class="note">Modo de prueba: el acceso real con Google se activa al publicar la app con tu ID de cliente de Google.</p></div></div>'}
 function gLogin(e,n){e=(e||"").trim().toLowerCase();n=(n||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Escribe un correo válido");return}
 if(!M.users[e]){if(!n){toast("Escribe tu nombre");return}M.users[e]={email:e,nm:n,google:1}}if(M.g.indexOf(e)<0)M.g.push(e);M.cur=e;save();V.sheet=false;boot()}
-window.onAuth=function(u){V.fb=1;if(u){var e=(u.email||"").toLowerCase(),pr=M.users[e];if(!pr)pr=M.users[e]={email:e,nm:(V.pend&&V.pend.nm)||u.displayName||""};if(V.pend){if(V.pend.g)pr.g=V.pend.g;if(V.pend.nm)pr.nm=V.pend.nm;V.pend=null}M.cur=e;save();V.sheet=false;boot()}else{M.cur=null;V.n="splash";R()}};
+window.onAuth=function(u){V.fb=1;if(u){var e=(u.email||"").toLowerCase(),pr=M.users[e];if(!pr)pr=M.users[e]={email:e,nm:(V.pend&&V.pend.nm)||u.displayName||""};if(V.pend){if(V.pend.g)pr.g=V.pend.g;if(V.pend.nm)pr.nm=V.pend.nm;V.pend=null}M.cur=e;save();V.sheet=false;cloudLoad(e)}else{M.cur=null;V.cloudOk=false;V.n="splash";R()}};
+function sig(x){return[x.name,x.cat,x.color,x.style,x.season,x.fav?1:0,(x.img||"").length].join("|")}
+function cl(o){return JSON.parse(JSON.stringify(o,function(k,v){return k.charAt(0)==="_"?undefined:v}))}
+var _cs;function cloudSync(){clearTimeout(_cs);_cs=setTimeout(function(){if(!V.cloudOk||!window.FB||!FB.uid)return;var u=U();if(!u)return;
+var pf=cl(u);delete pf.closet;delete pf.pw;FB.saveProfile(pf).catch(function(e){console.warn(e)});
+(u.closet||[]).forEach(function(x){iid(x);var g=sig(x);if(x._sg!==g){x._sg=g;FB.saveItem(cl(x)).catch(function(e){x._sg=null;console.warn(e)})}});
+try{localStorage.setItem("estilo",JSON.stringify(M))}catch(e){}},1500)}
+function cloudLoad(e){V.cloudOk=false;if(!window.FB||!FB.uid||!FB.load){boot();return}
+app.innerHTML='<p class="s" style="padding-top:35vh;text-align:center">Cargando tu clóset…</p>';
+var done=false;function fin(){if(done)return;done=true;boot()}
+var tm=setTimeout(fin,9000);
+FB.load().then(function(d){if(done)return;var u=M.users[e];
+if(d.profile){var loc=(u.closet||[]).filter(function(x){return!x.id||!d.closet.some(function(c){return c.id===x.id})});
+Object.keys(d.profile).forEach(function(k){u[k]=d.profile[k]});
+d.closet.forEach(function(x){x._sg=sig(x)});u.closet=d.closet.concat(loc)}
+V.cloudOk=true;save();fin()}).catch(function(err){console.warn(err);toast("No pude conectar con la nube; uso los datos de este celular");fin()}).finally(function(){clearTimeout(tm)})}
 function gGoogle(){if(!window.FB){toast("Conectando… intenta en unos segundos");return}FB.google().catch(fbErr)}
 function resetPw(){keep();var e=(V.ae||"").trim().toLowerCase();if(!e){toast("Escribe tu correo primero");return}if(!window.FB)return;FB.reset(e).then(function(){toast("Te enviamos un correo para restablecerla")}).catch(fbErr)}
 function fbErr(e){var c=(e&&e.code)||"",m={"auth/email-already-in-use":"Ese correo ya está registrado","auth/invalid-credential":"Correo o contraseña incorrectos","auth/wrong-password":"Correo o contraseña incorrectos","auth/user-not-found":"Correo o contraseña incorrectos","auth/invalid-login-credentials":"Correo o contraseña incorrectos","auth/weak-password":"La contraseña es muy débil","auth/invalid-email":"Correo no válido","auth/too-many-requests":"Demasiados intentos, espera un momento","auth/network-request-failed":"Sin conexión","auth/popup-blocked":"El navegador bloqueó la ventana de Google","auth/unauthorized-domain":"Este dominio no está autorizado en Firebase","auth/operation-not-allowed":"Ese método no está activado en Firebase"};
@@ -194,7 +209,7 @@ var c=w.c,ic=c===0?"☀️":c<=3?"⛅":c<=48?"🌫️":c<=67?"🌧️":c<=77?"�
 w.d=ds;return'<div class="card"><div class="wx"><span style="font-size:2.4rem">'+ic+'</span><div><div class="t">'+w.t+'°C</div><div class="s" style="margin:0">'+ds+' · máx '+w.mx+'° / mín '+w.mn+'°</div></div></div><button class="p" style="margin-top:12px" onclick="wxAsk()">✨ Look para hoy según el clima</button></div>'}
 var DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],STL=["Casual","Formal","Deportivo","Urbano","Elegante"],SEAS=["Todo el año","Primavera/Verano","Otoño/Invierno"];
 function wxAsk(){var w=V.wx;V.tab="a";V.as="chat";sendQ("Elige mi look de hoy. Clima: "+w.t+"°C, "+w.d+", máxima "+w.mx+"° y mínima "+w.mn+"°.")}
-function iid(x){return x.id||(x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6))}
+function iid(x){if(!x.t)x.t=Date.now();return x.id||(x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6))}
 function fav(i){var x=U().closet[i];x.fav=!x.fav;save();R()}
 function planGen(i){var p=genCombo();if(!p)return;var u=U();u.plan=u.plan||{};u.plan[i]=p.map(iid);save();R()}
 function planDel(i){var u=U();if(u.plan)delete u.plan[i];save();R()}
@@ -228,7 +243,7 @@ return'<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma l
 (it.length>=2?'<button class="p" style="margin:0 0 14px" onclick="mix()">✦ Combinaciones</button>':'')+
 (it.length?'<input id="qs" placeholder="Buscar en tu clóset…" value="'+E(V.q||"")+'" oninput="V.q=this.value;clearTimeout(V.qt);V.qt=setTimeout(function(){R();var e=document.getElementById(\'qs\');if(e){e.focus();e.setSelectionRange(1e3,1e3)}},350)" style="margin-bottom:10px">'+chips(cats,"fc",fc,'<button class="ch'+(ff?' on':'')+'" onclick="V.ff=!V.ff;R()">♥ Favoritos</button>')+(cols.length?chips(cols,"fk",fk):''):'')+
 '<div class="grid">'+g+(it.length<MAXI?'<label class="add" for="fi"><b>+</b>Añadir prenda</label>':'')+'</div><input id="fi" type="file" accept="image/*" hidden onchange="addIt(this)">'+(V.busy?'<p class="note">Recortando con IA (la primera vez descarga el modelo, puede tardar)…</p>':'')}
-function del(i){U().closet.splice(i,1);save();R()}
+function del(i){var x=U().closet[i];if(x&&x.id&&window.FB&&FB.uid&&V.cloudOk)FB.delItem(x.id).catch(function(e){console.warn(e)});U().closet.splice(i,1);save();R()}
 function lab(r,g,b){r/=255;g/=255;b/=255;r=r>.04045?Math.pow((r+.055)/1.055,2.4):r/12.92;g=g>.04045?Math.pow((g+.055)/1.055,2.4):g/12.92;b=b>.04045?Math.pow((b+.055)/1.055,2.4):b/12.92;var X=(r*.4124+g*.3576+b*.1805)/.95047,Y=r*.2126+g*.7152+b*.0722,Z=(r*.0193+g*.1192+b*.9505)/1.08883;function f(t){return t>.008856?Math.cbrt(t):7.787*t+16/116}X=f(X);Y=f(Y);Z=f(Z);return[116*Y-16,500*(X-Y),200*(Y-Z)]}
 function cut(img){var W=560,k=Math.min(1,W/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),n=w*h,c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
 var d=x.getImageData(0,0,w,h),a=d.data,L=new Float32Array(n),A=new Float32Array(n),B=new Float32Array(n),i,j,t;
@@ -303,10 +318,15 @@ app.innerHTML='<p class="s" style="padding-top:35vh;text-align:center">Cargando�
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
 import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+import {getFirestore,doc,setDoc,getDoc,collection,getDocs,deleteDoc} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 var app=initializeApp({apiKey:"AIzaSyD_mrvCSSNWEasege-wgAdvpKDbF4w8Hyc",authDomain:"estilo-dd18a.firebaseapp.com",projectId:"estilo-dd18a",storageBucket:"estilo-dd18a.firebasestorage.app",messagingSenderId:"402434640603",appId:"1:402434640603:web:52275b6b2018198ff71afe"});
-var auth=getAuth(app);auth.languageCode="es";
-window.FB={google:function(){return signInWithPopup(auth,new GoogleAuthProvider())},signUp:function(e,p){return createUserWithEmailAndPassword(auth,e,p)},signIn:function(e,p){return signInWithEmailAndPassword(auth,e,p)},reset:function(e){return sendPasswordResetEmail(auth,e)},out:function(){return signOut(auth)}};
-onAuthStateChanged(auth,function(u){window.onAuth(u)});
+var auth=getAuth(app);auth.languageCode="es";var db=getFirestore(app);
+window.FB={google:function(){return signInWithPopup(auth,new GoogleAuthProvider())},signUp:function(e,p){return createUserWithEmailAndPassword(auth,e,p)},signIn:function(e,p){return signInWithEmailAndPassword(auth,e,p)},reset:function(e){return sendPasswordResetEmail(auth,e)},out:function(){return signOut(auth)},uid:null,
+load:async function(){var u=auth.currentUser,pr=await getDoc(doc(db,"users",u.uid)),cs=await getDocs(collection(db,"users",u.uid,"closet")),it=[];cs.forEach(function(d){it.push(d.data())});it.sort(function(a,b){return(a.t||0)-(b.t||0)});return{profile:pr.exists()?pr.data():null,closet:it}},
+saveProfile:function(o){return setDoc(doc(db,"users",auth.currentUser.uid),o,{merge:true})},
+saveItem:function(x){return setDoc(doc(db,"users",auth.currentUser.uid,"closet",x.id),x)},
+delItem:function(id){return deleteDoc(doc(db,"users",auth.currentUser.uid,"closet",id))}};
+onAuthStateChanged(auth,function(u){window.FB.uid=u?u.uid:null;window.onAuth(u)});
 </script>
 </body>
 </html>
