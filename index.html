@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Estilo – Tu asesor de moda con IA</title>
+<meta name="claude:search" content="Aplicación de moda en español con registro e inicio de sesión. Respondes un cuestionario de estilo, recibes colores y consejos de una IA, y subes fotos de tu ropa para armar un clóset tipo catálogo y probar combinaciones. Parece un clóset digital con asesor de imagen.">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7a3b2e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f2;--card:#fff;--tx:#1d1b19;--mu:#6e675f;--ac:#7a3b2e;--act:#fff;--bd:#e6ded3;--ct:#f1ebe2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#222019;--tx:#f3eee7;--mu:#a69d92;--ac:#e0a38f;--act:#171513;--bd:#383329;--ct:#2b2821}}
+:root[data-theme="dark"]{--bg:#171513;--card:#222019;--tx:#f3eee7;--mu:#a69d92;--ac:#e0a38f;--act:#171513;--bd:#383329;--ct:#2b2821}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.45}
+main{max-width:520px;margin:0 auto;padding:20px 18px 110px}
+h1{font-size:1.5rem;margin:.2em 0 .3em}
+p.s{color:var(--mu);margin:0 0 16px}
+.bar{height:5px;background:var(--bd);border-radius:9px;margin-bottom:22px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.opts{display:grid;gap:10px}.two{grid-template-columns:1fr 1fr}
+button{font-family:inherit}
+button.o{background:var(--card);color:var(--tx);border:1.5px solid var(--bd);border-radius:14px;padding:14px;font-size:1rem;text-align:left;cursor:pointer}
+button.o small{display:block;color:var(--mu);font-size:.82rem;margin-top:2px}
+button.o.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+button.p,button.q{width:100%;margin-top:14px;border-radius:14px;padding:15px;font-size:1.05rem;font-weight:600;cursor:pointer}
+button.p{background:var(--ac);color:var(--act);border:0}
+button.q{background:none;color:var(--tx);border:1.5px solid var(--bd)}
+button.p:disabled{opacity:.4}
+button.b{background:none;border:0;color:var(--mu);margin-top:10px;width:100%;padding:8px;font-size:.95rem;cursor:pointer}
+label{display:block;font-weight:600;margin:14px 0 6px;font-size:.92rem}
+input,select{width:100%;padding:13px;border-radius:12px;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);font-size:1rem;font-family:inherit}
+.sw{display:flex;gap:6px;margin-top:8px}.sw span{flex:1;height:26px;border-radius:7px;border:1px solid var(--bd)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:1.02rem}.card ul{margin:0;padding-left:18px}.card li{margin:5px 0}
+.pal{display:flex;gap:8px;flex-wrap:wrap}.pal div{text-align:center;font-size:.72rem;color:var(--mu);width:58px}
+.pal b{display:block;height:44px;border-radius:12px;border:1px solid var(--bd);margin-bottom:4px}
+.note{font-size:.8rem;color:var(--mu);margin-top:12px}
+.tag{display:inline-block;font-size:.72rem;background:var(--ac);color:var(--act);border-radius:20px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+.hero{text-align:center;padding:40px 0 24px}.hero svg{width:96px;height:96px;border-radius:26px;box-shadow:0 10px 30px rgba(122,59,46,.3)}
+.hero h1{font-size:2.4rem;letter-spacing:.04em;margin:.4em 0 .1em}
+.or{display:flex;align-items:center;gap:10px;color:var(--mu);font-size:.85rem;margin:22px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--bd)}
+button.g{display:block;margin:0 auto;width:58px;height:58px;border-radius:50%;background:#fff;border:1px solid var(--bd);cursor:pointer;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+button.g svg{width:26px;height:26px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:30}
+.sh{background:var(--card);width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px))}
+.sh h2{margin:6px 0 12px;font-size:1.1rem}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;background:var(--card);border:1px solid var(--bd);border-radius:40px;padding:5px;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:20}
+.nav button{border:0;background:none;color:var(--mu);padding:11px 24px;border-radius:30px;font-size:.98rem;font-weight:600;cursor:pointer}
+.nav button.on{background:var(--ac);color:var(--act)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.it{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;position:relative}
+.it .im{aspect-ratio:1;background:radial-gradient(circle at 50% 40%,var(--card),var(--ct));display:flex;align-items:center;justify-content:center}
+.it img{max-width:90%;max-height:90%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.it select{border:0;border-top:1px solid var(--bd);border-radius:0;padding:9px;font-size:.85rem}
+.it .x{position:absolute;top:6px;right:6px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.add{aspect-ratio:1;border:2px dashed var(--bd);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--mu);cursor:pointer;font-size:.9rem;gap:4px}
+.add b{font-size:2rem;font-weight:300}
+.ai{white-space:pre-wrap;margin-top:10px}
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:.9rem;z-index:50}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+var FAM={calidos:{n:"Cálidos",d:"Terracota, mostaza, camel, oliva",c:[["Terracota","#C8643C"],["Mostaza","#D9A21B"],["Camel","#B98B5A"],["Oliva","#6B7A3A"],["Crema","#F3E7CF"]]},
+frios:{n:"Fríos",d:"Azul marino, lavanda, esmeralda, rosa frío",c:[["Azul marino","#1F3A5F"],["Lavanda","#9C8FC9"],["Esmeralda","#1E7F6A"],["Rosa frío","#D77FA1"],["Plata","#B8BEC6"]]},
+neutros:{n:"Neutros",d:"Negro, blanco, gris, beige, denim",c:[["Negro","#111111"],["Blanco","#FAFAFA"],["Gris","#7A7A7A"],["Beige","#D8C8AE"],["Denim","#3F5F8A"]]},
+claros:{n:"Claros",d:"Celeste, menta, rosa pálido, lila",c:[["Celeste","#A9D1F0"],["Menta","#BFE6D3"],["Rosa pálido","#F4CFD8"],["Lila","#D9CCF0"],["Marfil","#F6F0E1"]]},
+oscuros:{n:"Oscuros",d:"Burdeos, verde bosque, azul noche, chocolate",c:[["Burdeos","#6B1E2E"],["Verde bosque","#1F4D3A"],["Azul noche","#14213D"],["Chocolate","#4A2F22"],["Negro","#111111"]]}};
+var SKIN=[["Muy clara","#F6DCCB",["frios","claros","neutros"]],["Clara","#EBC4A6",["frios","neutros","claros"]],["Media","#D5A27C",["calidos","neutros","oscuros"]],["Oliva","#B98A5E",["calidos","oscuros","neutros"]],["Morena","#8D5A3B",["claros","calidos","oscuros"]],["Oscura","#4E2F20",["claros","calidos","frios"]]];
+var BODY={f:[["Reloj de arena","Hombros y caderas similares, cintura marcada","Prendas entalladas y cinturones que marquen la cintura; cuellos en V y vestidos cruzados."],["Pera (triángulo)","Caderas más anchas que los hombros","Dale volumen arriba: escotes amplios y colores claros arriba, oscuros abajo."],["Triángulo invertido","Hombros más anchos que las caderas","Faldas con vuelo, pantalones anchos y colores claros abajo."],["Rectángulo","Hombros, cintura y caderas parecidos","Crea cintura con cinturones, peplum, capas y texturas."],["Manzana (ovalado)","Más volumen en el centro","Telas fluidas, cortes imperio, cuellos en V y pantalones de tiro alto."]],
+m:[["Rectángulo","Hombros y cintura similares","Capas, chaquetas estructuradas y texturas para dar volumen al torso."],["Triángulo invertido","Hombros anchos, cintura estrecha","Prendas rectas y de buen calce, sin exagerar el volumen arriba."],["Triángulo (pera)","Caderas más anchas que los hombros","Chaquetas con hombro marcado, camisas claras y pantalones oscuros rectos."],["Ovalado","Más volumen en el abdomen","Monocromo oscuro, cuellos en V, camisas con caída y pantalones rectos."]]};
+var STY=[["Formal","Sastrería, camisas, zapato clásico"],["Informal","Cómodo y de diario"],["Streetwear","Oversize, sneakers, urbano"],["Deportivo","Athleisure y funcional"]];
+var OUT={f:{Formal:["Blazer en {1} + blusa {0} + pantalón sastre {2}","Vestido midi {1} con cinturón","Falda lápiz {2} + camisa {0} + abrigo largo"],Informal:["Jeans + camiseta {0} + cárdigan {1}","Vestido casual {1} + sneakers blancos","Pantalón recto {2} + suéter {0}"],Streetwear:["Cargo {2} + hoodie oversize {1}","Jean ancho + top {0} + bomber {1}","Falda cargo + camiseta {0} + botas"],Deportivo:["Leggings {2} + top {0} + chaqueta {1}","Conjunto jogger {1} + sneakers","Shorts {2} + camiseta {0}"]},
+m:{Formal:["Traje {1} + camisa {0} + oxford","Pantalón {2} + camisa {0} + blazer {1}","Suéter fino {1} + pantalón {2}"],Informal:["Jeans + polo {0} + chaqueta {1}","Chinos {2} + camiseta {0} + overshirt {1}","Camisa de lino {0} + pantalón {2}"],Streetwear:["Cargo {2} + hoodie {1} + sneakers","Jean holgado + camiseta {0} + bomber {1}","Pantalón de pana {2} + sudadera {0}"],Deportivo:["Jogger {2} + camiseta técnica {0}","Shorts {2} + camiseta {0}","Chándal {1} + sneakers"]}};
+var CATS=["Camiseta","Camisa","Pantalón","Short","Falda","Vestido","Abrigo","Calzado"],MAXI=12;
+var GSVG='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+var LOGO='<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#7a3b2e"/><path d="M48 38v-4a6 6 0 1 1 6 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M48 40 18 66h60z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
+var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
+var M={users:{},cur:null,g:[]};try{M=JSON.parse(localStorage.getItem("estilo"))||M}catch(e){}
+var V={n:"splash",tab:"c",step:1,mode:"in",sheet:false,combo:null,busy:false,txt:""};
+var app=document.getElementById("app"),SMP=null;
+function save(){try{localStorage.setItem("estilo",JSON.stringify(M))}catch(e){toast("Sin espacio para guardar más fotos")}}
+function U(){return M.users[M.cur]}
+function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function hash(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(s)}}
+try{claude.use("sample").then(function(s){SMP=s}).catch(function(){})}catch(e){}
+function sty(u){return Array.isArray(u.sty)?u.sty:(u.sty?[u.sty]:[])}
+function tg(k){var u=U(),a=sty(u).slice(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);u.sty=a;save();R()}
+function go(n){V.step=n;R();window.scrollTo(0,0)}
+function boot(){var u=U();if(u){V.n=u.done?"main":"wiz";V.step=u.g?1:0}R()}
+function R(){
+var h="";
+if(V.n==="splash")h=splash();else if(V.n==="auth")h=auth();else if(V.n==="wiz")h=wiz();else h=main();
+app.innerHTML=h+(V.sheet?sheet():"");
+}
+function splash(){return '<div class="hero">'+LOGO+'<h1>Estilo</h1><p class="s">Tu asesor de moda con IA</p></div><button class="p" onclick="V.n=\'auth\';V.mode=\'in\';R()">Iniciar sesión</button><button class="q" onclick="V.n=\'auth\';V.mode=\'up\';R()">Registrarme</button><div class="or">o continúa con</div><button class="g" aria-label="Google" onclick="V.sheet=true;R()">'+GSVG+'</button>'}
+function sheet(){var l=(M.g||[]).map(function(e){return '<button class="o" style="width:100%" onclick="gLogin(\''+E(e)+'\')">'+E(e)+'</button>'}).join("");
+return '<div class="ov" onclick="if(event.target===this){V.sheet=false;R()}"><div class="sh"><div style="width:26px;height:26px">'+GSVG+'</div><h2>Elige una cuenta de Google</h2><div class="opts">'+l+'</div><label>Nombre</label><input id="gn" placeholder="Tu nombre"><label>Correo de Gmail</label><input id="ge" type="email" placeholder="tucorreo@gmail.com"><button class="p" onclick="gLogin(document.getElementById(\'ge\').value,document.getElementById(\'gn\').value)">Continuar con Google</button><p class="note">Modo de prueba: el acceso real con Google se activa al publicar la app con tu ID de cliente de Google.</p></div></div>'}
+function gLogin(e,n){e=(e||"").trim().toLowerCase();n=(n||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Escribe un correo válido");return}
+if(!M.users[e]){if(!n){toast("Escribe tu nombre");return}M.users[e]={email:e,nm:n,google:1}}if(M.g.indexOf(e)<0)M.g.push(e);M.cur=e;save();V.sheet=false;boot()}
+function auth(){var up=V.mode==="up",g=V.g||"";
+return '<h1>'+(up?"Crear cuenta":"Bienvenido de nuevo")+'</h1><p class="s">'+(up?"Solo toma un minuto.":"Entra con tu correo y contraseña.")+'</p>'+
+(up?'<div class="opts two"><button class="o'+(g==="f"?' on':'')+'" onclick="V.g=\'f\';keep();R()">Mujer</button><button class="o'+(g==="m"?' on':'')+'" onclick="V.g=\'m\';keep();R()">Hombre</button></div><label>Nombre</label><input id="a_n" value="'+E(V.an||"")+'" placeholder="Tu nombre">':'')+
+'<label>Correo</label><input id="a_e" type="email" value="'+E(V.ae||"")+'" placeholder="tucorreo@gmail.com"><label>Contraseña</label><input id="a_p" type="password" placeholder="Mínimo 6 caracteres"><button class="p" onclick="submit()">'+(up?"Registrarme":"Entrar")+'</button><button class="b" onclick="V.mode=\''+(up?"in":"up")+'\';keep();R()">'+(up?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Regístrate")+'</button><button class="b" onclick="V.n=\'splash\';R()">← Inicio</button>'}
+function keep(){var n=document.getElementById("a_n"),e=document.getElementById("a_e");if(n)V.an=n.value;if(e)V.ae=e.value}
+function submit(){keep();var up=V.mode==="up",e=(V.ae||"").trim().toLowerCase(),p=document.getElementById("a_p").value;
+if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Correo obligatorio y válido");return}
+if(p.length<6){toast("La contraseña necesita 6 caracteres o más");return}
+if(up&&(!V.g||!(V.an||"").trim())){toast("Elige género y escribe tu nombre");return}
+hash(p).then(function(hp){
+if(up){if(M.users[e]){toast("Ese correo ya está registrado");return}M.users[e]={email:e,nm:V.an.trim(),g:V.g,pw:hp}}
+else{var u=M.users[e];if(!u||u.pw!==hp){toast("Correo o contraseña incorrectos");return}}
+M.cur=e;save();V.g=V.an=V.ae="";boot()})}
+function opt(k,v,l,s){return '<button class="o'+(U()[k]===v?' on':'')+'" onclick="setv(\''+k+'\','+E(JSON.stringify(v)).replace(/'/g,"&#39;")+')">'+l+(s?'<small>'+s+'</small>':'')+'</button>'}
+function setv(k,v){U()[k]=v;save();R()}
+function hd(t,s){return '<div class="bar"><i style="width:'+Math.round(V.step/7*100)+'%"></i></div><h1>'+t+'</h1><p class="s">'+s+'</p>'}
+function bk(){return V.step>1?'<button class="b" onclick="go('+(V.step-1)+')">← Atrás</button>':''}
+function nx(ok,n){return '<button class="p" '+(ok?'':'disabled')+' onclick="go('+n+')">'+(n>6?"Ver mi estilo":"Continuar")+'</button>'}
+function fld(k,id,ph,type){return '<input id="'+id+'" type="'+type+'" inputmode="decimal" value="'+E(U()[k]||"")+'" placeholder="'+ph+'" oninput="U().'+k+'=this.value;save();var b=document.querySelector(\'button.p\');if(b)b.disabled=!ok()">'}
+function ok(){var u=U(),s=V.step;return s===0?u.g:s===1?(u.age&&u.years):s===2?(u.kg&&u.cm):1}
+function wiz(){var u=U(),s=V.step,h="";
+if(s===0)h=hd("Cuéntanos de ti","¿Cómo te identificas para tu ropa?")+'<div class="opts two">'+opt("g","f","Mujer")+opt("g","m","Hombre")+'</div>'+nx(u.g,1);
+if(s===1)h=hd("¿Qué edad tienes?","Así adaptamos las recomendaciones.")+'<div class="opts two">'+opt("age","adulto","Mayor de 18")+opt("age","menor","Menor de 18")+'</div><label>Edad</label>'+fld("years","y","Años","number")+nx(u.age&&u.years,2)+(u.g?'':'')+bk();
+if(s===2)h=hd("Peso y estatura","Sirve para ajustar tallas y proporciones. Queda solo en tu dispositivo.")+'<label>Peso (kg)</label>'+fld("kg","k","Ej: 58","number")+'<label>Estatura (cm)</label>'+fld("cm","c","Ej: 170","number")+nx(u.kg&&u.cm,3)+bk();
+if(s===3)h=hd("Color de piel","Elige el que más se parezca a ti.")+'<div class="opts">'+SKIN.map(function(x,i){return '<button class="o'+(u.skin===i?' on':'')+'" onclick="setv(\'skin\','+i+')"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+x[1]+';vertical-align:middle;margin-right:10px;border:1px solid var(--bd)"></span>'+x[0]+'</button>'}).join("")+'</div>'+nx(u.skin!==undefined,4)+bk();
+if(s===4)h=hd("Tipo de cuerpo","Elige el más parecido.")+'<div class="opts">'+BODY[u.g].map(function(x,i){return opt("body",i,x[0],x[1])}).join("")+'</div>'+nx(u.body!==undefined,5)+bk();
+if(s===5)h=hd("Tus mejores colores","Según tu piel, estas familias te favorecen. Elige una.")+'<div class="opts">'+SKIN[u.skin][2].map(function(k,i){var f=FAM[k];return '<button class="o'+(u.fam===k?' on':'')+'" onclick="setv(\'fam\',\''+k+'\')">'+f.n+(i===0?'<span class="tag">Mejor opción</span>':'')+'<small>'+f.d+'</small><div class="sw">'+f.c.map(function(c){return '<span style="background:'+c[1]+'"></span>'}).join("")+'</div></button>'}).join("")+'</div>'+nx(u.fam,6)+bk();
+if(s===6)h=hd("¿Cómo te gusta vestir?","Puedes elegir uno o varios.")+'<div class="opts">'+STY.map(function(x){return '<button class="o'+(sty(u).indexOf(x[0])>=0?' on':'')+'" onclick="tg(\''+x[0]+'\')">'+x[0]+'<small>'+x[1]+'</small></button>'}).join("")+'</div><button class="p" '+(sty(u).length?'':'disabled')+' onclick="U().done=1;save();V.n=\'main\';V.tab=\'c\';R();window.scrollTo(0,0)">Ver mi estilo</button>'+bk();
+return h}
+function nav(){return '<div class="nav"><button class="'+(V.tab==="c"?'on':'')+'" onclick="V.tab=\'c\';V.combo=null;V.txt=\'\';R()">Consejos</button><button class="'+(V.tab==="k"?'on':'')+'" onclick="V.tab=\'k\';V.combo=null;V.txt=\'\';R()">Clóset</button></div>'}
+function main(){return (V.tab==="c"?advice():closet())+nav()}
+function advice(){var u=U(),f=FAM[u.fam],b=BODY[u.g][u.body],c=f.c;
+var ss=sty(u),per=ss.length>1?2:3,list=[];ss.forEach(function(s){list=list.concat(OUT[u.g][s].slice(0,per).map(function(t){return"<b>"+s+":</b> "+t}))});
+var ideas=list.map(function(t){return"<li>"+t.replace(/\{(\d)\}/g,function(m,i){return"<b>"+c[+i][0]+"</b>"})+"</li>"}).join("");
+return '<h1>Hola, '+E(u.nm)+' ✨</h1><p class="s">'+f.n+' · '+sty(u).join(", ")+' · piel '+SKIN[u.skin][0].toLowerCase()+'</p>'+
+'<div class="card"><h3>Tu paleta</h3><div class="pal">'+c.map(function(x){return'<div><b style="background:'+x[1]+'"></b>'+x[0]+'</div>'}).join("")+'</div></div>'+
+'<div class="card"><h3>Outfits para ti</h3><ul>'+ideas+'</ul></div>'+
+'<div class="card"><h3>Tu cuerpo: '+b[0]+'</h3><p style="margin:0">'+b[2]+'</p></div>'+
+'<div class="card"><h3>✨ Consejos avanzados de la IA</h3><p style="margin:0;color:var(--mu)">Una estilista virtual analiza todo tu perfil y te da consejos a medida.</p><button class="p" id="ab" onclick="askAdv()">'+(V.busy?'Pensando…':'Pedir consejos')+'</button><div class="ai" id="ao">'+E(V.txt)+'</div></div>'+
+'<button class="b" onclick="U().done=0;V.n=\'wiz\';V.step=1;R()">Editar mi perfil</button><button class="b" onclick="M.cur=null;save();V.n=\'splash\';V.txt=\'\';R()">Cerrar sesión</button>'}
+async function ask(prompt,opts){if(!SMP){toast("La IA no está disponible aquí");return null}
+V.busy=true;try{return await SMP(prompt,opts||{})}catch(e){toast(e&&e.code==="not_granted"?"Necesitas permitir el uso de la IA":"La IA no respondió, intenta de nuevo");return null}finally{V.busy=false}}
+async function askAdv(){var u=U(),b=BODY[u.g][u.body][0],btn=document.getElementById("ab"),o=document.getElementById("ao");btn.disabled=true;btn.textContent="Pensando…";
+var r=await ask("Eres una estilista experta. Responde en español, cálida y concreta, máximo 170 palabras, con viñetas cortas. Perfil: "+(u.g==="f"?"mujer":"hombre")+", "+u.years+" años ("+u.age+"), "+u.kg+" kg, "+u.cm+" cm, piel "+SKIN[u.skin][0]+", cuerpo "+b+", prefiere colores "+FAM[u.fam].n+", estilos "+sty(u).join(", ")+". Da: 1) los 3 mejores colores concretos y por qué, 2) colores a evitar, 3) 3 trucos de siluetas para su cuerpo, 4) un accesorio clave. "+(u.age==="menor"?"Es menor de edad: recomendaciones sanas y apropiadas, sin hablar de peso ideal.":"")+" No hables de dietas ni de bajar de peso.");
+btn.disabled=false;btn.textContent="Pedir consejos";if(r){V.txt=r.text;o.textContent=r.text}}
+function closet(){var u=U(),it=u.closet||[];
+var g=it.map(function(x,i){return'<div class="it"><div class="im"><img src="'+x.img+'" alt="'+E(x.cat)+'"></div><button class="x" aria-label="Quitar" onclick="del('+i+')">×</button><select onchange="U().closet['+i+'].cat=this.value;save()">'+CATS.map(function(c){return'<option'+(c===x.cat?' selected':'')+'>'+c+'</option>'}).join("")+'</select></div>'}).join("");
+if(V.combo)return combo();
+return '<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma una foto sobre un fondo liso para mejores resultados.</p>'+
+(it.length>=2?'<button class="p" style="margin:0 0 16px" onclick="mix()">✦ Combinaciones</button>':'')+
+'<div class="grid">'+g+(it.length<MAXI?'<label class="add" for="fi"><b>+</b>Añadir prenda</label>':'')+'</div><input id="fi" type="file" accept="image/*" hidden onchange="addIt(this)">'+(V.busy?'<p class="note">Recortando con IA (la primera vez descarga el modelo, ~1 min)…</p>':'')}
+function del(i){U().closet.splice(i,1);save();R()}
+function lab(r,g,b){r/=255;g/=255;b/=255;r=r>.04045?Math.pow((r+.055)/1.055,2.4):r/12.92;g=g>.04045?Math.pow((g+.055)/1.055,2.4):g/12.92;b=b>.04045?Math.pow((b+.055)/1.055,2.4):b/12.92;var X=(r*.4124+g*.3576+b*.1805)/.95047,Y=r*.2126+g*.7152+b*.0722,Z=(r*.0193+g*.1192+b*.9505)/1.08883;function f(t){return t>.008856?Math.cbrt(t):7.787*t+16/116}X=f(X);Y=f(Y);Z=f(Z);return[116*Y-16,500*(X-Y),200*(Y-Z)]}
+function cut(img){var W=560,k=Math.min(1,W/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),n=w*h,c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
+var d=x.getImageData(0,0,w,h),a=d.data,L=new Float32Array(n),A=new Float32Array(n),B=new Float32Array(n),i,j,t;
+for(i=0;i<n;i++){t=lab(a[i*4],a[i*4+1],a[i*4+2]);L[i]=t[0];A[i]=t[1];B[i]=t[2]}
+var rg=Math.max(3,Math.round(Math.min(w,h)*.02)),S=[];
+for(j=0;j<h;j++)for(i=0;i<w;i++)if(i<rg||j<rg||i>=w-rg||j>=h-rg)S.push(j*w+i);
+S.sort(function(p,q){return L[p]-L[q]});
+var C=[.15,.5,.85].map(function(f){var p=S[Math.floor(S.length*f)];return[L[p],A[p],B[p]]});
+function dd(p,cc){var a1=L[p]-cc[0],b1=A[p]-cc[1],c1=B[p]-cc[2];return Math.sqrt(.45*a1*a1+b1*b1+c1*c1)}
+var as=new Int8Array(S.length),it,m;
+for(it=0;it<6;it++){var su=C.map(function(){return[0,0,0,0]});
+for(m=0;m<S.length;m++){var best=0,bd=1e9,q;for(q=0;q<3;q++){var dv=dd(S[m],C[q]);if(dv<bd){bd=dv;best=q}}as[m]=best;su[best][0]+=L[S[m]];su[best][1]+=A[S[m]];su[best][2]+=B[S[m]];su[best][3]++}
+for(q=0;q<3;q++)if(su[q][3]){C[q]=[su[q][0]/su[q][3],su[q][1]/su[q][3],su[q][2]/su[q][3]]}}
+var TH=[0,0,0],sm=[0,0,0],sq=[0,0,0],cn=[0,0,0];
+for(m=0;m<S.length;m++){var z=as[m],dz=dd(S[m],C[z]);sm[z]+=dz;sq[z]+=dz*dz;cn[z]++}
+var q2;for(q2=0;q2<3;q2++)if(cn[q2]>S.length*.03){var mu=sm[q2]/cn[q2],sd=Math.sqrt(Math.max(0,sq[q2]/cn[q2]-mu*mu));TH[q2]=Math.min(32,Math.max(8,mu+2.6*sd))}
+var sc=new Float32Array(n);
+for(i=0;i<n;i++){var mn=9;for(q2=0;q2<3;q2++)if(TH[q2]){var v=dd(i,C[q2])/TH[q2];if(v<mn)mn=v}sc[i]=mn}
+var bg=new Uint8Array(n),st=[];
+function ps(px,py){if(px<0||py<0||px>=w||py>=h)return;var p=py*w+px;if(bg[p]||sc[p]>1)return;bg[p]=1;st.push(p)}
+for(i=0;i<w;i++){ps(i,0);ps(i,h-1)}for(j=0;j<h;j++){ps(0,j);ps(w-1,j)}
+while(st.length){var p=st.pop(),px=p%w,py=(p-px)/w;ps(px+1,py);ps(px-1,py);ps(px,py+1);ps(px,py-1)}
+var fg=new Uint8Array(n),lab2=new Int32Array(n),bestL=0,bestN=0,cur=0;
+for(i=0;i<n;i++)fg[i]=bg[i]?0:1;
+for(i=0;i<n;i++)if(fg[i]&&!lab2[i]){cur++;var cnt=0;lab2[i]=cur;st.push(i);while(st.length){var p2=st.pop(),qx=p2%w,qy=(p2-qx)/w;cnt++;var nb=[qx>0?p2-1:-1,qx<w-1?p2+1:-1,qy>0?p2-w:-1,qy<h-1?p2+w:-1];for(var u=0;u<4;u++){var nn=nb[u];if(nn>=0&&fg[nn]&&!lab2[nn]){lab2[nn]=cur;st.push(nn)}}}if(cnt>bestN){bestN=cnt;bestL=cur}}
+if(bestN<n*.03||bestN>n*.96)return cutOld(img);
+var al=new Float32Array(n);for(i=0;i<n;i++)al[i]=lab2[i]===bestL?1:0;
+var er=new Float32Array(n);for(j=1;j<h-1;j++)for(i=1;i<w-1;i++){p=j*w+i;er[p]=(al[p]&&al[p-1]&&al[p+1]&&al[p-w]&&al[p+w])?1:0}
+var pass,tmp=new Float32Array(n);for(pass=0;pass<2;pass++){for(j=1;j<h-1;j++)for(i=1;i<w-1;i++){p=j*w+i;tmp[p]=(er[p-w-1]+er[p-w]+er[p-w+1]+er[p-1]+er[p]+er[p+1]+er[p+w-1]+er[p+w]+er[p+w+1])/9}var sw=er;er=tmp;tmp=sw}
+var minx=w,miny=h,maxx=0,maxy=0;
+for(j=0;j<h;j++)for(i=0;i<w;i++){p=j*w+i;var av=Math.min(1,er[p]*1.15);a[p*4+3]=Math.round(av*255);if(av>.1){if(i<minx)minx=i;if(i>maxx)maxx=i;if(j<miny)miny=j;if(j>maxy)maxy=j}}
+x.putImageData(d,0,0);
+var pd=Math.round(Math.max(maxx-minx,maxy-miny)*.04);minx=Math.max(0,minx-pd);miny=Math.max(0,miny-pd);maxx=Math.min(w-1,maxx+pd);maxy=Math.min(h-1,maxy+pd);
+var o=document.createElement("canvas");o.width=maxx-minx+1;o.height=maxy-miny+1;o.getContext("2d").drawImage(c,minx,miny,o.width,o.height,0,0,o.width,o.height);
+var url=o.toDataURL("image/webp",.9);return url.indexOf("data:image/webp")===0?url:o.toDataURL("image/png")}
+function cutOld(img){var W=360,k=Math.min(1,W/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(img,0,0,w,h);
+var d=x.getImageData(0,0,w,h),a=d.data,pts=[[0,0],[w-1,0],[0,h-1],[w-1,h-1]],r=0,g=0,b=0;
+pts.forEach(function(p){var j=(p[1]*w+p[0])*4;r+=a[j];g+=a[j+1];b+=a[j+2]});r/=4;g/=4;b/=4;
+var seen=new Uint8Array(w*h),st=[],T=2700;
+function dist(j){var dr=a[j]-r,dg=a[j+1]-g,db=a[j+2]-b;return dr*dr+dg*dg+db*db}
+function push(px,py){if(px<0||py<0||px>=w||py>=h)return;var q=py*w+px;if(seen[q])return;if(dist(q*4)>T)return;seen[q]=1;st.push(q)}
+for(var i=0;i<w;i++){push(i,0);push(i,h-1)}for(var j=0;j<h;j++){push(0,j);push(w-1,j)}
+while(st.length){var q=st.pop(),px=q%w,py=(q-px)/w;a[q*4+3]=0;push(px+1,py);push(px-1,py);push(px,py+1);push(px,py-1)}
+x.putImageData(d,0,0);
+var minx=w,miny=h,maxx=0,maxy=0;for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++)if(a[(yy*w+xx)*4+3]){if(xx<minx)minx=xx;if(xx>maxx)maxx=xx;if(yy<miny)miny=yy;if(yy>maxy)maxy=yy}
+if(maxx<=minx||maxy<=miny||(maxx-minx)*(maxy-miny)<w*h*0.04)return c.toDataURL("image/png");
+var o=document.createElement("canvas");o.width=maxx-minx+1;o.height=maxy-miny+1;o.getContext("2d").drawImage(c,minx,miny,o.width,o.height,0,0,o.width,o.height);return o.toDataURL("image/png")}
+var BGR=null;
+function trim(blob){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,560/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);var a=x.getImageData(0,0,w,h).data,x0=w,y0=h,x1=0,y1=0,i,j;for(j=0;j<h;j++)for(i=0;i<w;i++)if(a[(j*w+i)*4+3]>20){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}if(x1<=x0||y1<=y0){no();return}var pd=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(w-1,x1+pd);y1=Math.min(h-1,y1+pd);var o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);var u=o.toDataURL("image/webp",.9);ok(u.indexOf("data:image/webp")===0?u:o.toDataURL("image/png"))};im.onerror=no;im.src=URL.createObjectURL(blob)})}
+async function smartCut(f,img){try{if(!BGR)BGR=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");var b=await BGR.removeBackground(f,{output:{format:"image/png"}});return await trim(b)}catch(e){console.warn("IA de recorte no disponible, uso recorte básico",e);return cut(img)}}
+async function addIt(inp){var f=inp.files[0];if(!f)return;V.busy=true;R();
+try{var url=URL.createObjectURL(f),img=new Image();await new Promise(function(ok,no){img.onload=ok;img.onerror=no;img.src=url});
+var data=await smartCut(f,img),cat="Camiseta",col="";
+if(SMP){try{var lim=await SMP.limits();if(lim&&lim.images){var r=await SMP.json("Mira la prenda de ropa. Responde SOLO JSON: {\"cat\":una de "+JSON.stringify(CATS)+",\"color\":\"nombre del color en español\"}",{images:[f],modelTier:"quick"});if(r&&CATS.indexOf(r.cat)>=0){cat=r.cat;col=r.color||""}}}catch(e){}}
+var u=U();u.closet=u.closet||[];u.closet.push({img:data,cat:cat,color:col});save();URL.revokeObjectURL(url)}catch(e){toast("No pude leer esa imagen")}
+V.busy=false;R()}
+function pick(l){return l[Math.floor(Math.random()*l.length)]}
+function mix(){var it=U().closet||[];function by(cs){return it.filter(function(x){return cs.indexOf(x.cat)>=0})}
+var top=by(["Camiseta","Camisa"]),bot=by(["Pantalón","Short","Falda"]),dr=by(["Vestido"]),ab=by(["Abrigo"]),sh=by(["Calzado"]),p=[];
+if(dr.length&&(!top.length||!bot.length||Math.random()<.4))p.push(pick(dr));else if(top.length&&bot.length){p.push(pick(top));p.push(pick(bot))}
+if(!p.length){toast("Añade al menos una camiseta/camisa y un pantalón, short o falda (o un vestido)");return}
+if(ab.length&&Math.random()<.6)p.push(pick(ab));if(sh.length)p.push(pick(sh));V.combo=p;V.txt="";R()}
+function combo(){var p=V.combo;return '<button class="b" style="text-align:left;margin:0 0 6px" onclick="V.combo=null;V.txt=\'\';R()">← Clóset</button><h1>Combinaciones</h1><p class="s">Una idea con tus prendas.</p><div class="grid">'+p.map(function(x){return'<div class="it"><div class="im"><img src="'+x.img+'" alt=""></div><div style="padding:8px 10px;font-size:.85rem;color:var(--mu)">'+x.cat+(x.color?' · '+E(x.color):'')+'</div></div>'}).join("")+'</div><button class="p" onclick="mix()">Otra combinación</button><button class="q" id="ab" onclick="askCombo()">Opinión de la IA</button><div class="ai card" id="ao" style="'+(V.txt?'':'display:none')+'">'+E(V.txt)+'</div>'}
+async function askCombo(){var u=U(),btn=document.getElementById("ab"),o=document.getElementById("ao");btn.disabled=true;btn.textContent="Pensando…";
+var r=await ask("Eres una estilista experta. En español, máximo 90 palabras: evalúa este outfit ("+V.combo.map(function(x){return x.cat+(x.color?" "+x.color:"")}).join(", ")+") para "+(u.g==="f"?"una mujer":"un hombre")+" de piel "+SKIN[u.skin][0]+", colores favoritos "+FAM[u.fam].n+" ("+FAM[u.fam].c.map(function(c){return c[0]}).join(", ")+") y estilos "+sty(u).join(", ")+". Di si funciona, por qué y un ajuste concreto.");
+btn.disabled=false;btn.textContent="Opinión de la IA";if(r){V.txt=r.text;o.style.display="";o.textContent=r.text}}
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
+boot();
+</script>
+</body>
+</html>

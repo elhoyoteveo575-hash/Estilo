@@ -1,0 +1,3 @@
+1. En GitHub: New repository (publico), sube TODOS estos archivos a la raiz.
+2. Settings > Pages > Source: Deploy from a branch > main / (root) > Save.
+3. Abre https://TU-USUARIO.github.io/NOMBRE-REPO/ en el celular y usa "Instalar app" / "Anadir a pantalla de inicio".
