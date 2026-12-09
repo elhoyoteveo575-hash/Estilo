@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Estilo – Tu asesor de moda con IA</title>
 <meta name="claude:search" content="Aplicación de moda en español con registro e inicio de sesión. Respondes un cuestionario de estilo, recibes colores y consejos de una IA, y subes fotos de tu ropa para armar un clóset tipo catálogo y probar combinaciones. Parece un clóset digital con asesor de imagen.">
-<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7a3b2e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#7a3b2e"><link rel="apple-touch-icon" href="icon-192.png"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#faf7f2;--card:#fff;--tx:#1d1b19;--mu:#6e675f;--ac:#7a3b2e;--act:#fff;--bd:#e6ded3;--ct:#f1ebe2}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#171513;--card:#222019;--tx:#f3eee7;--mu:#a69d92;--ac:#e0a38f;--act:#171513;--bd:#383329;--ct:#2b2821}}
@@ -58,6 +58,26 @@ button.g svg{width:26px;height:26px}
 .ai{white-space:pre-wrap;margin-top:10px}
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:.9rem;z-index:50}
 .chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}.ch{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:7px 14px;font-size:.88rem;cursor:pointer}.ch.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.cl{padding:6px 10px 8px;font-size:.76rem;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
+.nav button{padding:11px 18px}
+.msg{max-width:86%;padding:10px 14px;border-radius:16px;margin:8px 0;white-space:pre-wrap;font-size:.96rem}
+.msg.me{margin-left:auto;background:var(--ac);color:var(--act);border-bottom-right-radius:4px}
+.msg.ai2{background:var(--card);border:1px solid var(--bd);border-bottom-left-radius:4px}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:492px;bottom:calc(82px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;z-index:19}
+.cbar input{box-shadow:0 4px 16px rgba(0,0,0,.12)}
+label.q{display:block;text-align:center;padding:13px;border:1.5px solid var(--bd);border-radius:14px;cursor:pointer;margin-top:12px;font-weight:600}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,.sh h2,.card h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:1.75rem}
+.card{border-radius:20px;box-shadow:0 2px 16px rgba(60,30,20,.07)}.card.today{border-color:var(--ac)}
+button.p{box-shadow:0 8px 20px rgba(122,59,46,.28)}
+.nav{box-shadow:0 10px 30px rgba(0,0,0,.22)}.nav button{padding:11px 13px;font-size:.9rem}
+.toast{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.25);max-width:86%;text-align:center}
+.md{white-space:normal;line-height:1.5}.md p{margin:.45em 0}.md ul{padding-left:1.15em;margin:.3em 0}.md li{margin:.28em 0}
+.md h4{font-family:"Playfair Display",Georgia,serif;margin:1em 0 .25em;font-size:1.05rem}.md b{color:var(--ac)}
+.dots span{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mu);margin:0 2px;animation:bl 1.2s infinite}.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes bl{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.hb{color:#ff7a90;font-size:1rem}.th{display:flex;gap:8px;margin-top:10px;overflow-x:auto}.th img{width:64px;height:64px;object-fit:contain;background:var(--ct);border-radius:12px;padding:4px;flex:none}
+.wx{display:flex;align-items:center;gap:14px}.wx .t{font-size:2.2rem;font-family:"Playfair Display",Georgia,serif}
 </style>
 </head>
 <body>
@@ -87,7 +107,7 @@ function toast(t){var d=document.createElement("div");d.className="toast";d.text
 function hash(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(s)}}
 var API_URL="https://misty-pine-e18c.jespinosacortes978.workers.dev";
 function toJpeg64(blob){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1])};im.onerror=no;im.src=URL.createObjectURL(blob)})}
-function mkSmp(){var f=async function(prompt,o){var imgs=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)imgs.push(await toJpeg64(o.images[i]));var r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,images:imgs})});var j=await r.json().catch(function(){return{}});if(!r.ok||j.error)throw{code:"error",message:"Error "+r.status+": "+(j.error||"sin detalle")};return{text:j.text||""}};
+function mkSmp(){var f=async function(prompt,o){var imgs=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)imgs.push(typeof o.images[i]==="string"?o.images[i]:await toJpeg64(o.images[i]));var r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,images:imgs})});var j=await r.json().catch(function(){return{}});if(!r.ok||j.error)throw{code:"error",message:"Error "+r.status+": "+(j.error||"sin detalle")};return{text:j.text||""}};
 f.limits=async function(){return{images:true}};
 f.json=async function(p,o){var r=await f(p,o);return JSON.parse(r.text.replace(/```json|```/g,"").trim())};
 return f}
@@ -99,7 +119,7 @@ function boot(){var u=U();if(u){V.n=u.done?"main":"wiz";V.step=(u.g&&u.nm)?1:0}R
 function R(){
 var h="";
 if(V.n==="splash")h=splash();else if(V.n==="auth")h=auth();else if(V.n==="wiz")h=wiz();else h=main();
-app.innerHTML=h+(V.sheet?sheet():"");
+app.innerHTML=h+(V.sheet?sheet():"")+(V.det!=null&&V.n==="main"&&V.tab==="k"?detail():"");
 }
 function splash(){return '<div class="hero">'+LOGO+'<h1>Estilo</h1><p class="s">Tu asesor de moda con IA</p></div><button class="p" onclick="V.n=\'auth\';V.mode=\'in\';R()">Iniciar sesión</button><button class="q" onclick="V.n=\'auth\';V.mode=\'up\';R()">Registrarme</button><div class="or">o continúa con</div><button class="g" aria-label="Google" onclick="gGoogle()">'+GSVG+'</button>'}
 function sheet(){var l=(M.g||[]).map(function(e){return '<button class="o" style="width:100%" onclick="gLogin(\''+E(e)+'\')">'+E(e)+'</button>'}).join("");
@@ -128,42 +148,86 @@ function hd(t,s){return '<div class="bar"><i style="width:'+Math.round(V.step/7*
 function bk(){return V.step>1?'<button class="b" onclick="go('+(V.step-1)+')">← Atrás</button>':''}
 function nx(ok,n){return '<button class="p" '+(ok?'':'disabled')+' onclick="go('+n+')">'+(n>6?"Ver mi estilo":"Continuar")+'</button>'}
 function fld(k,id,ph,type){return '<input id="'+id+'" type="'+type+'" inputmode="decimal" value="'+E(U()[k]||"")+'" placeholder="'+ph+'" oninput="U().'+k+'=this.value;save();var b=document.querySelector(\'button.p\');if(b)b.disabled=!ok()">'}
-function ok(){var u=U(),s=V.step;return s===0?u.g:s===1?(u.age&&u.years):s===2?(u.kg&&u.cm):1}
+function ok(){var u=U(),s=V.step;return s===0?u.g:s===1?(u.age&&u.years):s===2?okHW(U()):1}
 function wiz(){var u=U(),s=V.step,h="";
 if(s===0)h=hd("Cuéntanos de ti","¿Cómo te identificas para tu ropa?")+'<div class="opts two">'+opt("g","f","Mujer")+opt("g","m","Hombre")+'</div><label>Tu nombre</label><input value="'+E(u.nm||"")+'" placeholder="Tu nombre" oninput="U().nm=this.value;save();var b=document.querySelector(\'button.p\');if(b)b.disabled=!(U().g&&U().nm)">'+nx(u.g&&u.nm,1);
 if(s===1)h=hd("¿Qué edad tienes?","Así adaptamos las recomendaciones.")+'<div class="opts two">'+opt("age","adulto","Mayor de 18")+opt("age","menor","Menor de 18")+'</div><label>Edad</label>'+fld("years","y","Años","number")+nx(u.age&&u.years,2)+(u.g?'':'')+bk();
-if(s===2)h=hd("Peso y estatura","Sirve para ajustar tallas y proporciones. Queda solo en tu dispositivo.")+'<label>Peso (kg)</label>'+fld("kg","k","Ej: 58","number")+'<label>Estatura (cm)</label>'+fld("cm","c","Ej: 170","number")+nx(u.kg&&u.cm,3)+bk();
+if(s===2)h=hd("Peso y estatura","Datos obligatorios para ajustar tallas y proporciones (peso 25–250 kg, estatura 100–230 cm).")+'<label>Peso (kg)</label>'+fld("kg","k","Ej: 58","number")+'<label>Estatura (cm)</label>'+fld("cm","c","Ej: 170","number")+nx(okHW(u),3)+bk();
 if(s===3)h=hd("Color de piel","Elige el que más se parezca a ti.")+'<div class="opts">'+SKIN.map(function(x,i){return '<button class="o'+(u.skin===i?' on':'')+'" onclick="setv(\'skin\','+i+')"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+x[1]+';vertical-align:middle;margin-right:10px;border:1px solid var(--bd)"></span>'+x[0]+'</button>'}).join("")+'</div>'+nx(u.skin!==undefined,4)+bk();
 if(s===4)h=hd("Tipo de cuerpo","Elige el más parecido.")+'<div class="opts">'+BODY[u.g].map(function(x,i){return opt("body",i,x[0],x[1])}).join("")+'</div>'+nx(u.body!==undefined,5)+bk();
 if(s===5)h=hd("Tus mejores colores","Según tu piel, estas familias te favorecen. Elige una.")+'<div class="opts">'+SKIN[u.skin][2].map(function(k,i){var f=FAM[k];return '<button class="o'+(u.fam===k?' on':'')+'" onclick="setv(\'fam\',\''+k+'\')">'+f.n+(i===0?'<span class="tag">Mejor opción</span>':'')+'<small>'+f.d+'</small><div class="sw">'+f.c.map(function(c){return '<span style="background:'+c[1]+'"></span>'}).join("")+'</div></button>'}).join("")+'</div>'+nx(u.fam,6)+bk();
 if(s===6)h=hd("¿Cómo te gusta vestir?","Puedes elegir uno o varios.")+'<div class="opts">'+STY.map(function(x){return '<button class="o'+(sty(u).indexOf(x[0])>=0?' on':'')+'" onclick="tg(\''+x[0]+'\')">'+x[0]+'<small>'+x[1]+'</small></button>'}).join("")+'</div><button class="p" '+(sty(u).length?'':'disabled')+' onclick="U().done=1;save();V.n=\'main\';V.tab=\'c\';R();window.scrollTo(0,0)">Ver mi estilo</button>'+bk();
 return h}
-function nav(){return '<div class="nav"><button class="'+(V.tab==="c"?'on':'')+'" onclick="V.tab=\'c\';V.combo=null;V.txt=\'\';R()">Consejos</button><button class="'+(V.tab==="k"?'on':'')+'" onclick="V.tab=\'k\';V.combo=null;V.txt=\'\';R()">Clóset</button></div>'}
-function main(){return (V.tab==="c"?advice():closet())+nav()}
+function nav(){function b(k,l){return'<button class="'+(V.tab===k?'on':'')+'" onclick="V.tab=\''+k+'\';V.combo=null;V.txt=\'\';R();window.scrollTo(0,0)">'+l+'</button>'}return'<div class="nav">'+b("c","Consejos")+b("a","Asesor")+b("k","Clóset")+b("s","Semana")+'</div>'}
+function main(){return (V.tab==="c"?advice():V.tab==="a"?asesor():V.tab==="s"?semana():closet())+nav()}
+var QP=["Elige mi look de hoy","Algo formal","Look para el fin de semana","Look para la oficina","Cita romántica","Para entrenar"],OCC=["Casual","Trabajo / Oficina","Formal","Fiesta / Salida nocturna","Invitado de boda"];
+function ctx(u){var b=BODY[u.g][u.body][0];return"Eres una estilista experta, amable y respetuosa. Perfil: "+(u.g==="f"?"mujer":"hombre")+", "+u.years+" años, "+u.kg+" kg, "+u.cm+" cm, piel "+SKIN[u.skin][0]+", cuerpo "+b+", colores favoritos "+FAM[u.fam].n+" ("+FAM[u.fam].c.map(function(c){return c[0]}).join(", ")+"), estilos "+sty(u).join(", ")+"."+(u.age==="menor"?" Es menor de edad: recomendaciones apropiadas para su edad.":"")}
+function asesor(){var s=V.as||"chat";return'<h1>Asesor</h1><div class="chips"><button class="ch'+(s==="chat"?' on':'')+'" onclick="V.as=\'chat\';R()">Chat</button><button class="ch'+(s==="eval"?' on':'')+'" onclick="V.as=\'eval\';R()">Evaluar mi look</button></div>'+(s==="chat"?chat():evalv())}
+function chat(){var h=V.chat||[],m=h.map(function(x){return'<div class="msg '+(x.r==="u"?"me":"ai2")+'">'+(x.r==="u"?E(x.t):'<div class="md">'+md(x.t)+'</div>')+'</div>'}).join("");
+var q=h.length?'':'<p class="s">Pídeme ideas de outfits o consejos. Uso tu perfil y las prendas de tu clóset.</p><div class="chips" style="flex-wrap:wrap">'+QP.map(function(t,i){return'<button class="ch" onclick="sendQ(QP['+i+'])">'+t+'</button>'}).join("")+'</div>';
+return'<div style="padding-bottom:70px">'+q+m+(V.busy?'<div class="msg ai2"><span class="dots"><span></span><span></span><span></span></span></div>':'')+'</div><div class="cbar"><input id="ci" placeholder="Pregúntale a tu asesor" onkeydown="if(event.key===\'Enter\')sendQ()"><button class="p" style="width:auto;margin:0;padding:0 20px" onclick="sendQ()">↑</button></div>'}
+async function sendQ(t){var i=document.getElementById("ci");t=(t||(i&&i.value)||"").trim();if(!t||V.busy)return;
+V.chat=V.chat||[];V.chat.push({r:"u",t:t});V.busy=true;R();window.scrollTo(0,document.body.scrollHeight);
+var u=U(),cl=(u.closet||[]).map(function(x){return x.cat+(x.color?" "+x.color:"")}).join(", ")||"(aún no ha subido prendas)";
+var hist=V.chat.slice(-8,-1).map(function(x){return(x.r==="u"?"Usuario: ":"Asesor: ")+x.t}).join("\n");
+var r=await ask(ctx(u)+"\nPrendas de su clóset: "+cl+"\n"+(hist?"Conversación previa:\n"+hist+"\n":"")+"Mensaje del usuario: "+t+"\nResponde en español, cálida y concreta (máx 140 palabras). Si propones outfits, usa preferentemente las prendas de su clóset y menciona colores concretos de su paleta. No hables de dietas ni de bajar de peso.");
+V.busy=false;V.chat.push({r:"a",t:r?r.text:"No pude responder ahora. Intenta de nuevo en un momento."});R();window.scrollTo(0,document.body.scrollHeight)}
+function evalv(){var o=V.occ||"Casual";
+return'<div class="card" style="text-align:center">'+(V.evimg?'<img src="data:image/jpeg;base64,'+V.evimg+'" alt="Tu look" style="max-width:100%;max-height:340px;border-radius:12px">':'<p class="s" style="margin:8px 0">Sube una foto de cuerpo entero con buena luz.</p>')+'<label class="q" for="ei">'+(V.evimg?'Cambiar foto':'Elegir o tomar foto')+'</label><input id="ei" type="file" accept="image/*" hidden onchange="evPick(this)"></div><label>¿Para qué ocasión?</label><div class="chips" style="flex-wrap:wrap">'+OCC.map(function(t,i){return'<button class="ch'+(o===t?' on':'')+'" onclick="V.occ=OCC['+i+'];R()">'+t+'</button>'}).join("")+'</div><button class="p" '+(V.evimg&&!V.busy&&!V.evbad?'':'disabled')+' onclick="evalGo()">'+(V.busy?'Evaluando…':'✨ Evaluar mi look')+'</button>'+evOut()+'<p class="note">La foto se envía a la IA (Google Gemini) solo para analizarla. Esta app no la guarda.</p>'}
+function evPick(inp){var f=inp.files[0];if(!f)return;toJpeg64(f).then(function(b){V.evimg=b;V.evtxt="";V.evrej=false;V.evbad=false;R();lumaOf(b).then(function(l){if(l<55||l>238){V.evbad=true;V.evrej=true;V.evtxt="- La foto está "+(l<55?"muy oscura":"sobreexpuesta")+".\n- Tómala con buena luz natural, de frente a una ventana.\n- Debe verse tu rostro y tu cuerpo completo.";R()}})}).catch(function(){toast("No pude leer esa imagen")})}
+async function evalGo(){if(!V.evimg||V.busy||V.evbad)return;var u=U();V.busy=true;V.evtxt="";V.evrej=false;R();
+var r=await ask(ctx(u)+"\nOcasión: "+(V.occ||"Casual")+".\nPRIMERO verifica la foto. Debe cumplir TODO: buena iluminación, nitidez, rostro visible, cuerpo completo (al menos hasta las rodillas) y ropa claramente distinguible. Si algo falla o tienes CUALQUIER duda, NO evalúes ni adivines: responde con la palabra RECHAZADA en la primera línea y debajo, en viñetas cortas, qué falla y cómo tomar una mejor foto. Si cumple todo, escribe VALIDA en la primera línea y luego estas secciones: ✅ Lo que funciona, 🎨 Colores (compáralos con su paleta), 👗 Ajustes concretos (máximo 3), ⭐ Puntuación de 1 a 10 para la ocasión. Describe solo lo que realmente ves, sin inventar prendas. Máximo 170 palabras. Habla solo de la ropa y los colores; nunca critiques el cuerpo.",{images:[V.evimg]});
+V.busy=false;var t=r?r.text:"";if(!t){V.evrej=true;t="- No pude analizar la foto ahora. Inténtalo de nuevo."}else if(/^\s*RECHAZADA/i.test(t)){V.evrej=true;t=t.replace(/^\s*RECHAZADA\s*/i,"")}else t=t.replace(/^\s*VALIDA\s*/i,"");V.evtxt=t;R()}
+function evOut(){if(!V.evtxt)return"";return V.evrej?'<div class="card" style="border-color:var(--ac)"><h3>📸 Necesito otra foto</h3><div class="md">'+md(V.evtxt)+'</div></div>':'<div class="card md">'+md(V.evtxt)+'</div>'}
+function lumaOf(b){return new Promise(function(ok){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=48;var x=c.getContext("2d");x.drawImage(im,0,0,48,48);var a=x.getImageData(0,0,48,48).data,t=0,i;for(i=0;i<a.length;i+=4)t+=.299*a[i]+.587*a[i+1]+.114*a[i+2];ok(t/(a.length/4))};im.onerror=function(){ok(128)};im.src="data:image/jpeg;base64,"+b})}
+function okHW(u){var k=+u.kg,c=+u.cm;return k>=25&&k<=250&&c>=100&&c<=230}
+function md(t){var L=E(t).split("\n"),o="",ul=0;L.forEach(function(l){l=l.trim();var m;function cl(){if(ul){o+="</ul>";ul=0}}
+l=l.replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+if(!l){cl();return}
+if(/^#{1,4}\s/.test(l)||/^(✅|🎨|👗|⭐|📸|💡)/.test(l)){cl();o+="<h4>"+l.replace(/^#{1,4}\s/,"").replace(/\*/g,"")+"</h4>";return}
+if(m=l.match(/^(?:[*•-]|\d+\.)\s+(.*)/)){if(!ul){o+="<ul>";ul=1}o+="<li>"+m[1].replace(/\*/g,"")+"</li>";return}
+cl();o+="<p>"+l.replace(/\*/g,"")+"</p>"});if(ul)o+="</ul>";return o}
+function wxCard(){if(V.wx===undefined){V.wx=null;if(navigator.geolocation)navigator.geolocation.getCurrentPosition(function(p){fetch("https://api.open-meteo.com/v1/forecast?latitude="+p.coords.latitude+"&longitude="+p.coords.longitude+"&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto").then(function(r){return r.json()}).then(function(j){V.wx={t:Math.round(j.current.temperature_2m),c:j.current.weather_code,mx:Math.round(j.daily.temperature_2m_max[0]),mn:Math.round(j.daily.temperature_2m_min[0])};R()}).catch(function(){V.wx=false;R()})},function(){V.wx=false;R()},{timeout:9000});else V.wx=false}
+var w=V.wx;if(w===null)return'<div class="card"><p class="s" style="margin:0">Buscando el clima de tu zona…</p></div>';
+if(!w)return'<div class="card"><h3>🌤️ Clima</h3><p class="s" style="margin:0 0 8px">Activa tu ubicación para recomendarte outfits según el clima.</p><button class="q" style="margin:0" onclick="V.wx=undefined;R()">Activar clima</button></div>';
+var c=w.c,ic=c===0?"☀️":c<=3?"⛅":c<=48?"🌫️":c<=67?"🌧️":c<=77?"❄️":c<=82?"🌦️":"⛈️",ds=c===0?"Despejado":c<=3?"Parcialmente nublado":c<=48?"Neblina":c<=67?"Lluvia":c<=77?"Nieve":c<=82?"Chubascos":"Tormenta";
+w.d=ds;return'<div class="card"><div class="wx"><span style="font-size:2.4rem">'+ic+'</span><div><div class="t">'+w.t+'°C</div><div class="s" style="margin:0">'+ds+' · máx '+w.mx+'° / mín '+w.mn+'°</div></div></div><button class="p" style="margin-top:12px" onclick="wxAsk()">✨ Look para hoy según el clima</button></div>'}
+var DAYS=["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"],STL=["Casual","Formal","Deportivo","Urbano","Elegante"],SEAS=["Todo el año","Primavera/Verano","Otoño/Invierno"];
+function wxAsk(){var w=V.wx;V.tab="a";V.as="chat";sendQ("Elige mi look de hoy. Clima: "+w.t+"°C, "+w.d+", máxima "+w.mx+"° y mínima "+w.mn+"°.")}
+function iid(x){return x.id||(x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6))}
+function fav(i){var x=U().closet[i];x.fav=!x.fav;save();R()}
+function planGen(i){var p=genCombo();if(!p)return;var u=U();u.plan=u.plan||{};u.plan[i]=p.map(iid);save();R()}
+function planDel(i){var u=U();if(u.plan)delete u.plan[i];save();R()}
+function semana(){var u=U(),it=u.closet||[],pl=u.plan||{},td=(new Date().getDay()+6)%7;
+return'<h1>Tu semana</h1><p class="s">Decide hoy. Vístete mañana.</p>'+(it.length<2?'<div class="card"><p class="s" style="margin:0">Añade al menos 2 prendas en tu clóset para planear tus outfits.</p></div>':'')+DAYS.map(function(d,i){var ids=pl[i]||[],th=ids.map(function(id){var x=it.filter(function(y){return y.id===id})[0];return x?'<img src="'+x.img+'" alt="">':''}).join("");
+return'<div class="card'+(i===td?' today':'')+'"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">'+d+(i===td?'<span class="tag">Hoy</span>':'')+'</h3><span style="display:flex;gap:6px"><button class="ch" onclick="planGen('+i+')">✦ Sugerir</button>'+(ids.length?'<button class="ch" onclick="planDel('+i+')">Quitar</button>':'')+'</span></div>'+(th?'<div class="th">'+th+'</div>':'<p class="note" style="margin:8px 0 0">Sin outfit</p>')+'</div>'}).join("")}
+function detail(){var u=U(),x=(u.closet||[])[V.det];if(!x){V.det=null;return""}var i=V.det;
+function sel(k,arr){return'<select onchange="U().closet['+i+'].'+k+'=this.value;save()"><option value="">—</option>'+arr.map(function(c){return'<option'+(c===x[k]?' selected':'')+'>'+c+'</option>'}).join("")+'</select>'}
+return'<div class="ov" onclick="if(event.target===this){V.det=null;R()}"><div class="sh" style="max-height:88vh;overflow:auto"><div class="it" style="margin-bottom:12px"><div class="im" style="aspect-ratio:1.5"><img src="'+x.img+'" alt=""></div></div><label>Nombre</label><input value="'+E(x.name||"")+'" placeholder="Ej: Chaqueta de jean" oninput="U().closet['+i+'].name=this.value;save()"><div class="opts two"><div><label>Categoría</label>'+sel("cat",CATS)+'</div><div><label>Color</label>'+sel("color",COLS)+'</div><div><label>Estilo</label>'+sel("style",STL)+'</div><div><label>Temporada</label>'+sel("season",SEAS)+'</div></div><button class="q" onclick="fav('+i+')">'+(x.fav?'♥ Quitar de favoritos':'♡ Añadir a favoritos')+'</button><button class="q" style="color:#c0392b" onclick="del('+i+');V.det=null;R()">Eliminar prenda</button><button class="p" onclick="V.det=null;R()">Listo</button></div></div>'}
 function advice(){var u=U(),f=FAM[u.fam],b=BODY[u.g][u.body],c=f.c;
 var ss=sty(u),per=ss.length>1?2:3,list=[];ss.forEach(function(s){list=list.concat(OUT[u.g][s].slice(0,per).map(function(t){return"<b>"+s+":</b> "+t}))});
 var ideas=list.map(function(t){return"<li>"+t.replace(/\{(\d)\}/g,function(m,i){return"<b>"+c[+i][0]+"</b>"})+"</li>"}).join("");
 return '<h1>Hola, '+E(u.nm)+' ✨</h1><p class="s">'+f.n+' · '+sty(u).join(", ")+' · piel '+SKIN[u.skin][0].toLowerCase()+'</p>'+
-'<div class="card"><h3>Tu paleta</h3><div class="pal">'+c.map(function(x){return'<div><b style="background:'+x[1]+'"></b>'+x[0]+'</div>'}).join("")+'</div></div>'+
+wxCard()+'<div class="card"><h3>Tu paleta</h3><div class="pal">'+c.map(function(x){return'<div><b style="background:'+x[1]+'"></b>'+x[0]+'</div>'}).join("")+'</div></div>'+
 '<div class="card"><h3>Outfits para ti</h3><ul>'+ideas+'</ul></div>'+
 '<div class="card"><h3>Tu cuerpo: '+b[0]+'</h3><p style="margin:0">'+b[2]+'</p></div>'+
-'<div class="card"><h3>✨ Consejos avanzados de la IA</h3><p style="margin:0;color:var(--mu)">Una estilista virtual analiza todo tu perfil y te da consejos a medida.</p><button class="p" id="ab" onclick="askAdv()">'+(V.busy?'Pensando…':'Pedir consejos')+'</button><div class="ai" id="ao">'+E(V.txt)+'</div></div>'+
+'<div class="card"><h3>✨ Consejos avanzados de la IA</h3><p style="margin:0;color:var(--mu)">Una estilista virtual analiza todo tu perfil y te da consejos a medida.</p><button class="p" id="ab" onclick="askAdv()">'+(V.busy?'Pensando…':'Pedir consejos')+'</button><div class="ai md" id="ao">'+md(V.txt)+'</div></div>'+
 '<button class="b" onclick="U().done=0;V.n=\'wiz\';V.step=1;R()">Editar mi perfil</button><button class="b" onclick="M.cur=null;save();window.FB&&FB.out();V.n=\'splash\';V.txt=\'\';R()">Cerrar sesión</button>'}
 async function ask(prompt,opts){if(!SMP){toast("La IA no está disponible aquí");return null}
-V.busy=true;try{return await SMP(prompt,opts||{})}catch(e){toast(e&&e.code==="not_granted"?"Necesitas permitir el uso de la IA":"La IA falló → "+((e&&e.message)||"sin detalle"));return null}finally{V.busy=false}}
+V.busy=true;try{return await SMP(prompt,opts||{})}catch(e){toast(e&&e.code==="not_granted"?"Necesitas permitir el uso de la IA":(console.warn(e),"La IA no pudo responder ahora. Inténtalo de nuevo en un momento"));return null}finally{V.busy=false}}
 async function askAdv(){var u=U(),b=BODY[u.g][u.body][0],btn=document.getElementById("ab"),o=document.getElementById("ao");btn.disabled=true;btn.textContent="Pensando…";
 var r=await ask("Eres una estilista experta. Responde en español, cálida y concreta, máximo 170 palabras, con viñetas cortas. Perfil: "+(u.g==="f"?"mujer":"hombre")+", "+u.years+" años ("+u.age+"), "+u.kg+" kg, "+u.cm+" cm, piel "+SKIN[u.skin][0]+", cuerpo "+b+", prefiere colores "+FAM[u.fam].n+", estilos "+sty(u).join(", ")+". Da: 1) los 3 mejores colores concretos y por qué, 2) colores a evitar, 3) 3 trucos de siluetas para su cuerpo, 4) un accesorio clave. "+(u.age==="menor"?"Es menor de edad: recomendaciones sanas y apropiadas, sin hablar de peso ideal.":"")+" No hables de dietas ni de bajar de peso.");
-btn.disabled=false;btn.textContent="Pedir consejos";if(r){V.txt=r.text;o.textContent=r.text}}
-function closet(){var u=U(),it=u.closet||[];
-var fc=V.fc||"",fk=V.fk||"",cats=[],cols=[];
+btn.disabled=false;btn.textContent="Pedir consejos";if(r){V.txt=r.text;o.innerHTML=md(r.text)}}
+function closet(){var u=U(),it=u.closet||[];if(V.combo)return combo();
+var q=(V.q||"").toLowerCase(),fc=V.fc||"",fk=V.fk||"",ff=V.ff,cats=[],cols=[];
 it.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat);if(x.color&&cols.indexOf(x.color)<0)cols.push(x.color)});
 if(cats.indexOf(fc)<0)fc=V.fc="";if(cols.indexOf(fk)<0)fk=V.fk="";
-var g=it.map(function(x,i){return{x:x,i:i}}).filter(function(o){return(!fc||o.x.cat===fc)&&(!fk||o.x.color===fk)}).map(function(o){var x=o.x,i=o.i;return'<div class="it"><div class="im"><img src="'+x.img+'" alt="'+E(x.cat)+'"></div><button class="x" aria-label="Quitar" onclick="del('+i+')">×</button><select onchange="U().closet['+i+'].cat=this.value;save();R()">'+CATS.map(function(c){return'<option'+(c===x.cat?' selected':'')+'>'+c+'</option>'}).join("")+'</select><div class="cl">'+E(x.color||"Sin color")+'</div></div>'}).join("");
-function chips(arr,key,cur){return'<div class="chips">'+["Todas"].concat(arr).map(function(c){var v=c==="Todas"?"":c;return'<button class="ch'+(cur===v?' on':'')+'" onclick="V.'+key+'=\''+v+'\';R()">'+c+'</button>'}).join("")+'</div>'}
-if(V.combo)return combo();
-return '<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma una foto sobre un fondo liso para mejores resultados.</p>'+(it.length>1?chips(cats,"fc",fc)+(cols.length?chips(cols,"fk",fk):''):'')+
-(it.length>=2?'<button class="p" style="margin:0 0 16px" onclick="mix()">✦ Combinaciones</button>':'')+
-'<div class="grid">'+g+(it.length<MAXI?'<label class="add" for="fi"><b>+</b>Añadir prenda</label>':'')+'</div><input id="fi" type="file" accept="image/*" hidden onchange="addIt(this)">'+(V.busy?'<p class="note">Recortando con IA (la primera vez descarga el modelo, ~1 min)…</p>':'')}
+function chips(arr,key,cur,pre){return'<div class="chips">'+(pre||"")+["Todas"].concat(arr).map(function(c){var v=c==="Todas"?"":c;return'<button class="ch'+(cur===v?' on':'')+'" onclick="V.'+key+'=\''+v+'\';R()">'+c+'</button>'}).join("")+'</div>'}
+var g=it.map(function(x,i){return{x:x,i:i}}).filter(function(o){var x=o.x;return(!fc||x.cat===fc)&&(!fk||x.color===fk)&&(!ff||x.fav)&&(!q||[x.name,x.cat,x.color,x.style].join(" ").toLowerCase().indexOf(q)>=0)}).map(function(o){var x=o.x,i=o.i;return'<div class="it" onclick="V.det='+i+';R()"><div class="im"><img src="'+x.img+'" alt=""></div><button class="x hb" aria-label="Favorito" onclick="event.stopPropagation();fav('+i+')">'+(x.fav?'♥':'♡')+'</button><div class="cl"><b>'+E(x.name||x.cat)+'</b><br>'+E(x.cat)+(x.color?' · '+E(x.color):'')+'</div></div>'}).join("");
+return'<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma la foto sobre un fondo liso y con buena luz.</p>'+
+(it.length>=2?'<button class="p" style="margin:0 0 14px" onclick="mix()">✦ Combinaciones</button>':'')+
+(it.length?'<input id="qs" placeholder="Buscar en tu clóset…" value="'+E(V.q||"")+'" oninput="V.q=this.value;clearTimeout(V.qt);V.qt=setTimeout(function(){R();var e=document.getElementById(\'qs\');if(e){e.focus();e.setSelectionRange(1e3,1e3)}},350)" style="margin-bottom:10px">'+chips(cats,"fc",fc,'<button class="ch'+(ff?' on':'')+'" onclick="V.ff=!V.ff;R()">♥ Favoritos</button>')+(cols.length?chips(cols,"fk",fk):''):'')+
+'<div class="grid">'+g+(it.length<MAXI?'<label class="add" for="fi"><b>+</b>Añadir prenda</label>':'')+'</div><input id="fi" type="file" accept="image/*" hidden onchange="addIt(this)">'+(V.busy?'<p class="note">Recortando con IA (la primera vez descarga el modelo, puede tardar)…</p>':'')}
 function del(i){U().closet.splice(i,1);save();R()}
 function lab(r,g,b){r/=255;g/=255;b/=255;r=r>.04045?Math.pow((r+.055)/1.055,2.4):r/12.92;g=g>.04045?Math.pow((g+.055)/1.055,2.4):g/12.92;b=b>.04045?Math.pow((b+.055)/1.055,2.4):b/12.92;var X=(r*.4124+g*.3576+b*.1805)/.95047,Y=r*.2126+g*.7152+b*.0722,Z=(r*.0193+g*.1192+b*.9505)/1.08883;function f(t){return t>.008856?Math.cbrt(t):7.787*t+16/116}X=f(X);Y=f(Y);Z=f(Z);return[116*Y-16,500*(X-Y),200*(Y-Z)]}
 function cut(img){var W=560,k=Math.min(1,W/Math.max(img.width,img.height)),w=Math.round(img.width*k),h=Math.round(img.height*k),n=w*h,c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(img,0,0,w,h);
@@ -213,8 +277,8 @@ var minx=w,miny=h,maxx=0,maxy=0;for(var yy=0;yy<h;yy++)for(var xx=0;xx<w;xx++)if
 if(maxx<=minx||maxy<=miny||(maxx-minx)*(maxy-miny)<w*h*0.04)return c.toDataURL("image/png");
 var o=document.createElement("canvas");o.width=maxx-minx+1;o.height=maxy-miny+1;o.getContext("2d").drawImage(c,minx,miny,o.width,o.height,0,0,o.width,o.height);return o.toDataURL("image/png")}
 var BGR=null;
-function trim(blob){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,560/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);var a=x.getImageData(0,0,w,h).data,x0=w,y0=h,x1=0,y1=0,i,j;for(j=0;j<h;j++)for(i=0;i<w;i++)if(a[(j*w+i)*4+3]>20){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}if(x1<=x0||y1<=y0){no();return}var pd=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(w-1,x1+pd);y1=Math.min(h-1,y1+pd);var o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);var u=o.toDataURL("image/webp",.9);ok(u.indexOf("data:image/webp")===0?u:o.toDataURL("image/png"))};im.onerror=no;im.src=URL.createObjectURL(blob)})}
-async function smartCut(f,img){try{if(!BGR)BGR=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");var b=await BGR.removeBackground(f,{output:{format:"image/png"}});return await trim(b)}catch(e){console.warn("IA de recorte no disponible, uso recorte básico",e);return cut(img)}}
+function trim(blob){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,560/Math.max(im.width,im.height)),w=Math.round(im.width*k),h=Math.round(im.height*k),c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,w,h);var id=x.getImageData(0,0,w,h),a=id.data,x0=w,y0=h,x1=0,y1=0,i,j;for(i=3;i<a.length;i+=4){if(a[i]<28)a[i]=0;else if(a[i]>235)a[i]=255}x.putImageData(id,0,0);for(j=0;j<h;j++)for(i=0;i<w;i++)if(a[(j*w+i)*4+3]>20){if(i<x0)x0=i;if(i>x1)x1=i;if(j<y0)y0=j;if(j>y1)y1=j}if(x1<=x0||y1<=y0){no();return}var pd=Math.round(Math.max(x1-x0,y1-y0)*.04);x0=Math.max(0,x0-pd);y0=Math.max(0,y0-pd);x1=Math.min(w-1,x1+pd);y1=Math.min(h-1,y1+pd);var o=document.createElement("canvas");o.width=x1-x0+1;o.height=y1-y0+1;o.getContext("2d").drawImage(c,x0,y0,o.width,o.height,0,0,o.width,o.height);var u=o.toDataURL("image/webp",.9);ok(u.indexOf("data:image/webp")===0?u:o.toDataURL("image/png"))};im.onerror=no;im.src=URL.createObjectURL(blob)})}
+async function smartCut(f,img){try{if(!BGR)BGR=await import("https://cdn.jsdelivr.net/npm/@imgly/background-removal@1.5.5/+esm");var b=await BGR.removeBackground(f,{model:"isnet",output:{format:"image/png",quality:1}});return await trim(b)}catch(e){console.warn("IA de recorte no disponible, uso recorte básico",e);return cut(img)}}
 async function addIt(inp){var f=inp.files[0];if(!f)return;V.busy=true;R();
 try{var url=URL.createObjectURL(f),img=new Image();await new Promise(function(ok,no){img.onload=ok;img.onerror=no;img.src=url});
 var data=await smartCut(f,img),cat="Camiseta",col="";
@@ -224,15 +288,15 @@ V.busy=false;R()}
 function colorName(url){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=40;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,40,40);var a=x.getImageData(0,0,40,40).data,r=0,g=0,b=0,n=0,i;for(i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++}if(!n){no();return}r/=n*255;g/=n*255;b/=n*255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,sa=d?d/(1-Math.abs(2*l-1)):0;if(d){if(mx===r)h=((g-b)/d+6)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
 var nm;if(l<.16)nm="Negro";else if(l>.9&&sa<.3)nm="Blanco";else if(sa<.13)nm=l>.75?"Blanco":"Gris";else if(h<15||h>=345)nm=l>.7?"Rosa":"Rojo";else if(h<45)nm=l<.38?"Café":(sa<.5&&l>.58?"Beige":"Naranja");else if(h<70)nm=(sa<.4&&l>.6)?"Beige":"Amarillo";else if(h<165)nm="Verde";else if(h<255)nm="Azul";else if(h<290)nm="Morado";else nm="Rosa";ok(nm)};im.onerror=no;im.src=url})}
 function pick(l){return l[Math.floor(Math.random()*l.length)]}
-function mix(){var it=U().closet||[];function by(cs){return it.filter(function(x){return cs.indexOf(x.cat)>=0})}
-var top=by(["Camiseta","Camisa"]),bot=by(["Pantalón","Short","Falda"]),dr=by(["Vestido"]),ab=by(["Abrigo"]),sh=by(["Calzado"]),p=[];
+function genCombo(){var it=U().closet||[];function by(cs){return it.filter(function(x){return cs.indexOf(x.cat)>=0})}var top=by(["Camiseta","Camisa"]),bot=by(["Pantalón","Short","Falda"]),dr=by(["Vestido"]),ab=by(["Abrigo"]),sh=by(["Calzado"]),p=[];
 if(dr.length&&(!top.length||!bot.length||Math.random()<.4))p.push(pick(dr));else if(top.length&&bot.length){p.push(pick(top));p.push(pick(bot))}
-if(!p.length){toast("Añade al menos una camiseta/camisa y un pantalón, short o falda (o un vestido)");return}
-if(ab.length&&Math.random()<.6)p.push(pick(ab));if(sh.length)p.push(pick(sh));V.combo=p;V.txt="";R()}
-function combo(){var p=V.combo;return '<button class="b" style="text-align:left;margin:0 0 6px" onclick="V.combo=null;V.txt=\'\';R()">← Clóset</button><h1>Combinaciones</h1><p class="s">Una idea con tus prendas.</p><div class="grid">'+p.map(function(x){return'<div class="it"><div class="im"><img src="'+x.img+'" alt=""></div><div style="padding:8px 10px;font-size:.85rem;color:var(--mu)">'+x.cat+(x.color?' · '+E(x.color):'')+'</div></div>'}).join("")+'</div><button class="p" onclick="mix()">Otra combinación</button><button class="q" id="ab" onclick="askCombo()">Opinión de la IA</button><div class="ai card" id="ao" style="'+(V.txt?'':'display:none')+'">'+E(V.txt)+'</div>'}
+if(!p.length){toast("Añade una camiseta o camisa y un pantalón, short o falda (o un vestido)");return null}
+if(ab.length&&Math.random()<.5)p.push(pick(ab));if(sh.length)p.push(pick(sh));return p}
+function mix(){var p=genCombo();if(p){V.combo=p;V.txt="";R()}}
+function combo(){var p=V.combo;return '<button class="b" style="text-align:left;margin:0 0 6px" onclick="V.combo=null;V.txt=\'\';R()">← Clóset</button><h1>Combinaciones</h1><p class="s">Una idea con tus prendas.</p><div class="grid">'+p.map(function(x){return'<div class="it"><div class="im"><img src="'+x.img+'" alt=""></div><div style="padding:8px 10px;font-size:.85rem;color:var(--mu)">'+x.cat+(x.color?' · '+E(x.color):'')+'</div></div>'}).join("")+'</div><button class="p" onclick="mix()">Otra combinación</button><button class="q" id="ab" onclick="askCombo()">Opinión de la IA</button><div class="ai card md" id="ao" style="'+(V.txt?'':'display:none')+'">'+md(V.txt)+'</div>'}
 async function askCombo(){var u=U(),btn=document.getElementById("ab"),o=document.getElementById("ao");btn.disabled=true;btn.textContent="Pensando…";
 var r=await ask("Eres una estilista experta. En español, máximo 90 palabras: evalúa este outfit ("+V.combo.map(function(x){return x.cat+(x.color?" "+x.color:"")}).join(", ")+") para "+(u.g==="f"?"una mujer":"un hombre")+" de piel "+SKIN[u.skin][0]+", colores favoritos "+FAM[u.fam].n+" ("+FAM[u.fam].c.map(function(c){return c[0]}).join(", ")+") y estilos "+sty(u).join(", ")+". Di si funciona, por qué y un ajuste concreto.");
-btn.disabled=false;btn.textContent="Opinión de la IA";if(r){V.txt=r.text;o.style.display="";o.textContent=r.text}}
+btn.disabled=false;btn.textContent="Opinión de la IA";if(r){V.txt=r.text;o.style.display="";o.innerHTML=md(r.text)}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 app.innerHTML='<p class="s" style="padding-top:35vh;text-align:center">Cargando…</p>';setTimeout(function(){if(!V.fb)boot()},6000);
 </script>
