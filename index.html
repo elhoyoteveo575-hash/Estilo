@@ -95,30 +95,33 @@ try{claude.use("sample").then(function(s){SMP=s}).catch(function(){})}catch(e){S
 function sty(u){return Array.isArray(u.sty)?u.sty:(u.sty?[u.sty]:[])}
 function tg(k){var u=U(),a=sty(u).slice(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);u.sty=a;save();R()}
 function go(n){V.step=n;R();window.scrollTo(0,0)}
-function boot(){var u=U();if(u){V.n=u.done?"main":"wiz";V.step=u.g?1:0}R()}
+function boot(){var u=U();if(u){V.n=u.done?"main":"wiz";V.step=(u.g&&u.nm)?1:0}R()}
 function R(){
 var h="";
 if(V.n==="splash")h=splash();else if(V.n==="auth")h=auth();else if(V.n==="wiz")h=wiz();else h=main();
 app.innerHTML=h+(V.sheet?sheet():"");
 }
-function splash(){return '<div class="hero">'+LOGO+'<h1>Estilo</h1><p class="s">Tu asesor de moda con IA</p></div><button class="p" onclick="V.n=\'auth\';V.mode=\'in\';R()">Iniciar sesión</button><button class="q" onclick="V.n=\'auth\';V.mode=\'up\';R()">Registrarme</button><div class="or">o continúa con</div><button class="g" aria-label="Google" onclick="V.sheet=true;R()">'+GSVG+'</button>'}
+function splash(){return '<div class="hero">'+LOGO+'<h1>Estilo</h1><p class="s">Tu asesor de moda con IA</p></div><button class="p" onclick="V.n=\'auth\';V.mode=\'in\';R()">Iniciar sesión</button><button class="q" onclick="V.n=\'auth\';V.mode=\'up\';R()">Registrarme</button><div class="or">o continúa con</div><button class="g" aria-label="Google" onclick="gGoogle()">'+GSVG+'</button>'}
 function sheet(){var l=(M.g||[]).map(function(e){return '<button class="o" style="width:100%" onclick="gLogin(\''+E(e)+'\')">'+E(e)+'</button>'}).join("");
 return '<div class="ov" onclick="if(event.target===this){V.sheet=false;R()}"><div class="sh"><div style="width:26px;height:26px">'+GSVG+'</div><h2>Elige una cuenta de Google</h2><div class="opts">'+l+'</div><label>Nombre</label><input id="gn" placeholder="Tu nombre"><label>Correo de Gmail</label><input id="ge" type="email" placeholder="tucorreo@gmail.com"><button class="p" onclick="gLogin(document.getElementById(\'ge\').value,document.getElementById(\'gn\').value)">Continuar con Google</button><p class="note">Modo de prueba: el acceso real con Google se activa al publicar la app con tu ID de cliente de Google.</p></div></div>'}
 function gLogin(e,n){e=(e||"").trim().toLowerCase();n=(n||"").trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Escribe un correo válido");return}
 if(!M.users[e]){if(!n){toast("Escribe tu nombre");return}M.users[e]={email:e,nm:n,google:1}}if(M.g.indexOf(e)<0)M.g.push(e);M.cur=e;save();V.sheet=false;boot()}
+window.onAuth=function(u){V.fb=1;if(u){var e=(u.email||"").toLowerCase(),pr=M.users[e];if(!pr)pr=M.users[e]={email:e,nm:(V.pend&&V.pend.nm)||u.displayName||""};if(V.pend){if(V.pend.g)pr.g=V.pend.g;if(V.pend.nm)pr.nm=V.pend.nm;V.pend=null}M.cur=e;save();V.sheet=false;boot()}else{M.cur=null;V.n="splash";R()}};
+function gGoogle(){if(!window.FB){toast("Conectando… intenta en unos segundos");return}FB.google().catch(fbErr)}
+function resetPw(){keep();var e=(V.ae||"").trim().toLowerCase();if(!e){toast("Escribe tu correo primero");return}if(!window.FB)return;FB.reset(e).then(function(){toast("Te enviamos un correo para restablecerla")}).catch(fbErr)}
+function fbErr(e){var c=(e&&e.code)||"",m={"auth/email-already-in-use":"Ese correo ya está registrado","auth/invalid-credential":"Correo o contraseña incorrectos","auth/wrong-password":"Correo o contraseña incorrectos","auth/user-not-found":"Correo o contraseña incorrectos","auth/invalid-login-credentials":"Correo o contraseña incorrectos","auth/weak-password":"La contraseña es muy débil","auth/invalid-email":"Correo no válido","auth/too-many-requests":"Demasiados intentos, espera un momento","auth/network-request-failed":"Sin conexión","auth/popup-blocked":"El navegador bloqueó la ventana de Google","auth/unauthorized-domain":"Este dominio no está autorizado en Firebase","auth/operation-not-allowed":"Ese método no está activado en Firebase"};
+if(c==="auth/popup-closed-by-user"||c==="auth/cancelled-popup-request")return;toast(m[c]||("Error: "+(c||(e&&e.message)||"desconocido")))}
 function auth(){var up=V.mode==="up",g=V.g||"";
 return '<h1>'+(up?"Crear cuenta":"Bienvenido de nuevo")+'</h1><p class="s">'+(up?"Solo toma un minuto.":"Entra con tu correo y contraseña.")+'</p>'+
 (up?'<div class="opts two"><button class="o'+(g==="f"?' on':'')+'" onclick="V.g=\'f\';keep();R()">Mujer</button><button class="o'+(g==="m"?' on':'')+'" onclick="V.g=\'m\';keep();R()">Hombre</button></div><label>Nombre</label><input id="a_n" value="'+E(V.an||"")+'" placeholder="Tu nombre">':'')+
-'<label>Correo</label><input id="a_e" type="email" value="'+E(V.ae||"")+'" placeholder="tucorreo@gmail.com"><label>Contraseña</label><input id="a_p" type="password" placeholder="Mínimo 6 caracteres"><button class="p" onclick="submit()">'+(up?"Registrarme":"Entrar")+'</button><button class="b" onclick="V.mode=\''+(up?"in":"up")+'\';keep();R()">'+(up?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Regístrate")+'</button><button class="b" onclick="V.n=\'splash\';R()">← Inicio</button>'}
+'<label>Correo</label><input id="a_e" type="email" value="'+E(V.ae||"")+'" placeholder="tucorreo@gmail.com"><label>Contraseña</label><input id="a_p" type="password" placeholder="Mínimo 6 caracteres"><button class="p" onclick="submit()">'+(up?"Registrarme":"Entrar")+'</button>'+(up?'':'<button class="b" onclick="resetPw()">¿Olvidaste tu contraseña?</button>')+'<button class="b" onclick="V.mode=\''+(up?"in":"up")+'\';keep();R()">'+(up?"¿Ya tienes cuenta? Inicia sesión":"¿No tienes cuenta? Regístrate")+'</button><button class="b" onclick="V.n=\'splash\';R()">← Inicio</button>'}
 function keep(){var n=document.getElementById("a_n"),e=document.getElementById("a_e");if(n)V.an=n.value;if(e)V.ae=e.value}
 function submit(){keep();var up=V.mode==="up",e=(V.ae||"").trim().toLowerCase(),p=document.getElementById("a_p").value;
 if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){toast("Correo obligatorio y válido");return}
 if(p.length<6){toast("La contraseña necesita 6 caracteres o más");return}
 if(up&&(!V.g||!(V.an||"").trim())){toast("Elige género y escribe tu nombre");return}
-hash(p).then(function(hp){
-if(up){if(M.users[e]){toast("Ese correo ya está registrado");return}M.users[e]={email:e,nm:V.an.trim(),g:V.g,pw:hp}}
-else{var u=M.users[e];if(!u||u.pw!==hp){toast("Correo o contraseña incorrectos");return}}
-M.cur=e;save();V.g=V.an=V.ae="";boot()})}
+if(!window.FB){toast("Conectando… intenta en unos segundos");return}
+if(up){V.pend={g:V.g,nm:V.an.trim()};FB.signUp(e,p).catch(fbErr)}else{FB.signIn(e,p).catch(fbErr)}}
 function opt(k,v,l,s){return '<button class="o'+(U()[k]===v?' on':'')+'" onclick="setv(\''+k+'\','+E(JSON.stringify(v)).replace(/'/g,"&#39;")+')">'+l+(s?'<small>'+s+'</small>':'')+'</button>'}
 function setv(k,v){U()[k]=v;save();R()}
 function hd(t,s){return '<div class="bar"><i style="width:'+Math.round(V.step/7*100)+'%"></i></div><h1>'+t+'</h1><p class="s">'+s+'</p>'}
@@ -127,7 +130,7 @@ function nx(ok,n){return '<button class="p" '+(ok?'':'disabled')+' onclick="go('
 function fld(k,id,ph,type){return '<input id="'+id+'" type="'+type+'" inputmode="decimal" value="'+E(U()[k]||"")+'" placeholder="'+ph+'" oninput="U().'+k+'=this.value;save();var b=document.querySelector(\'button.p\');if(b)b.disabled=!ok()">'}
 function ok(){var u=U(),s=V.step;return s===0?u.g:s===1?(u.age&&u.years):s===2?(u.kg&&u.cm):1}
 function wiz(){var u=U(),s=V.step,h="";
-if(s===0)h=hd("Cuéntanos de ti","¿Cómo te identificas para tu ropa?")+'<div class="opts two">'+opt("g","f","Mujer")+opt("g","m","Hombre")+'</div>'+nx(u.g,1);
+if(s===0)h=hd("Cuéntanos de ti","¿Cómo te identificas para tu ropa?")+'<div class="opts two">'+opt("g","f","Mujer")+opt("g","m","Hombre")+'</div><label>Tu nombre</label><input value="'+E(u.nm||"")+'" placeholder="Tu nombre" oninput="U().nm=this.value;save();var b=document.querySelector(\'button.p\');if(b)b.disabled=!(U().g&&U().nm)">'+nx(u.g&&u.nm,1);
 if(s===1)h=hd("¿Qué edad tienes?","Así adaptamos las recomendaciones.")+'<div class="opts two">'+opt("age","adulto","Mayor de 18")+opt("age","menor","Menor de 18")+'</div><label>Edad</label>'+fld("years","y","Años","number")+nx(u.age&&u.years,2)+(u.g?'':'')+bk();
 if(s===2)h=hd("Peso y estatura","Sirve para ajustar tallas y proporciones. Queda solo en tu dispositivo.")+'<label>Peso (kg)</label>'+fld("kg","k","Ej: 58","number")+'<label>Estatura (cm)</label>'+fld("cm","c","Ej: 170","number")+nx(u.kg&&u.cm,3)+bk();
 if(s===3)h=hd("Color de piel","Elige el que más se parezca a ti.")+'<div class="opts">'+SKIN.map(function(x,i){return '<button class="o'+(u.skin===i?' on':'')+'" onclick="setv(\'skin\','+i+')"><span style="display:inline-block;width:18px;height:18px;border-radius:50%;background:'+x[1]+';vertical-align:middle;margin-right:10px;border:1px solid var(--bd)"></span>'+x[0]+'</button>'}).join("")+'</div>'+nx(u.skin!==undefined,4)+bk();
@@ -145,7 +148,7 @@ return '<h1>Hola, '+E(u.nm)+' ✨</h1><p class="s">'+f.n+' · '+sty(u).join(", "
 '<div class="card"><h3>Outfits para ti</h3><ul>'+ideas+'</ul></div>'+
 '<div class="card"><h3>Tu cuerpo: '+b[0]+'</h3><p style="margin:0">'+b[2]+'</p></div>'+
 '<div class="card"><h3>✨ Consejos avanzados de la IA</h3><p style="margin:0;color:var(--mu)">Una estilista virtual analiza todo tu perfil y te da consejos a medida.</p><button class="p" id="ab" onclick="askAdv()">'+(V.busy?'Pensando…':'Pedir consejos')+'</button><div class="ai" id="ao">'+E(V.txt)+'</div></div>'+
-'<button class="b" onclick="U().done=0;V.n=\'wiz\';V.step=1;R()">Editar mi perfil</button><button class="b" onclick="M.cur=null;save();V.n=\'splash\';V.txt=\'\';R()">Cerrar sesión</button>'}
+'<button class="b" onclick="U().done=0;V.n=\'wiz\';V.step=1;R()">Editar mi perfil</button><button class="b" onclick="M.cur=null;save();window.FB&&FB.out();V.n=\'splash\';V.txt=\'\';R()">Cerrar sesión</button>'}
 async function ask(prompt,opts){if(!SMP){toast("La IA no está disponible aquí");return null}
 V.busy=true;try{return await SMP(prompt,opts||{})}catch(e){toast(e&&e.code==="not_granted"?"Necesitas permitir el uso de la IA":"La IA falló → "+((e&&e.message)||"sin detalle"));return null}finally{V.busy=false}}
 async function askAdv(){var u=U(),b=BODY[u.g][u.body][0],btn=document.getElementById("ab"),o=document.getElementById("ao");btn.disabled=true;btn.textContent="Pensando…";
@@ -231,7 +234,15 @@ async function askCombo(){var u=U(),btn=document.getElementById("ab"),o=document
 var r=await ask("Eres una estilista experta. En español, máximo 90 palabras: evalúa este outfit ("+V.combo.map(function(x){return x.cat+(x.color?" "+x.color:"")}).join(", ")+") para "+(u.g==="f"?"una mujer":"un hombre")+" de piel "+SKIN[u.skin][0]+", colores favoritos "+FAM[u.fam].n+" ("+FAM[u.fam].c.map(function(c){return c[0]}).join(", ")+") y estilos "+sty(u).join(", ")+". Di si funciona, por qué y un ajuste concreto.");
 btn.disabled=false;btn.textContent="Opinión de la IA";if(r){V.txt=r.text;o.style.display="";o.textContent=r.text}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
-boot();
+app.innerHTML='<p class="s" style="padding-top:35vh;text-align:center">Cargando…</p>';setTimeout(function(){if(!V.fb)boot()},6000);
+</script>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithPopup,GoogleAuthProvider,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+var app=initializeApp({apiKey:"AIzaSyD_mrvCSSNWEasege-wgAdvpKDbF4w8Hyc",authDomain:"estilo-dd18a.firebaseapp.com",projectId:"estilo-dd18a",storageBucket:"estilo-dd18a.firebasestorage.app",messagingSenderId:"402434640603",appId:"1:402434640603:web:52275b6b2018198ff71afe"});
+var auth=getAuth(app);auth.languageCode="es";
+window.FB={google:function(){return signInWithPopup(auth,new GoogleAuthProvider())},signUp:function(e,p){return createUserWithEmailAndPassword(auth,e,p)},signIn:function(e,p){return signInWithEmailAndPassword(auth,e,p)},reset:function(e){return sendPasswordResetEmail(auth,e)},out:function(){return signOut(auth)}};
+onAuthStateChanged(auth,function(u){window.onAuth(u)});
 </script>
 </body>
 </html>
