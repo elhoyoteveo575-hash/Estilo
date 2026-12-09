@@ -84,7 +84,13 @@ function save(){try{localStorage.setItem("estilo",JSON.stringify(M))}catch(e){to
 function U(){return M.users[M.cur]}
 function toast(t){var d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
 function hash(s){try{return crypto.subtle.digest("SHA-256",new TextEncoder().encode(s)).then(function(b){return Array.from(new Uint8Array(b)).map(function(x){return x.toString(16).padStart(2,"0")}).join("")})}catch(e){return Promise.resolve(s)}}
-try{claude.use("sample").then(function(s){SMP=s}).catch(function(){})}catch(e){}
+var API_URL="https://misty-pine-e18c.jespinosacortes978.workers.dev";
+function toJpeg64(blob){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var k=Math.min(1,800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/jpeg",.85).split(",")[1])};im.onerror=no;im.src=URL.createObjectURL(blob)})}
+function mkSmp(){var f=async function(prompt,o){var imgs=[];if(o&&o.images)for(var i=0;i<o.images.length;i++)imgs.push(await toJpeg64(o.images[i]));var r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:prompt,images:imgs})});var j=await r.json().catch(function(){return{}});if(!r.ok||j.error)throw{code:"error",message:j.error||"Error de IA"};return{text:j.text||""}};
+f.limits=async function(){return{images:true}};
+f.json=async function(p,o){var r=await f(p,o);return JSON.parse(r.text.replace(/```json|```/g,"").trim())};
+return f}
+try{claude.use("sample").then(function(s){SMP=s}).catch(function(){})}catch(e){SMP=mkSmp()}
 function sty(u){return Array.isArray(u.sty)?u.sty:(u.sty?[u.sty]:[])}
 function tg(k){var u=U(),a=sty(u).slice(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);u.sty=a;save();R()}
 function go(n){V.step=n;R();window.scrollTo(0,0)}
