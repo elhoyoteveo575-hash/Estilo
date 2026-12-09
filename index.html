@@ -57,6 +57,7 @@ button.g svg{width:26px;height:26px}
 .add b{font-size:2rem;font-weight:300}
 .ai{white-space:pre-wrap;margin-top:10px}
 .toast{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:.9rem;z-index:50}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding-bottom:4px}.ch{flex:none;border:1.5px solid var(--bd);background:var(--card);color:var(--tx);border-radius:20px;padding:7px 14px;font-size:.88rem;cursor:pointer}.ch.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}.cl{padding:6px 10px 8px;font-size:.76rem;color:var(--mu);text-transform:uppercase;letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -73,7 +74,7 @@ m:[["Rectángulo","Hombros y cintura similares","Capas, chaquetas estructuradas 
 var STY=[["Formal","Sastrería, camisas, zapato clásico"],["Informal","Cómodo y de diario"],["Streetwear","Oversize, sneakers, urbano"],["Deportivo","Athleisure y funcional"]];
 var OUT={f:{Formal:["Blazer en {1} + blusa {0} + pantalón sastre {2}","Vestido midi {1} con cinturón","Falda lápiz {2} + camisa {0} + abrigo largo"],Informal:["Jeans + camiseta {0} + cárdigan {1}","Vestido casual {1} + sneakers blancos","Pantalón recto {2} + suéter {0}"],Streetwear:["Cargo {2} + hoodie oversize {1}","Jean ancho + top {0} + bomber {1}","Falda cargo + camiseta {0} + botas"],Deportivo:["Leggings {2} + top {0} + chaqueta {1}","Conjunto jogger {1} + sneakers","Shorts {2} + camiseta {0}"]},
 m:{Formal:["Traje {1} + camisa {0} + oxford","Pantalón {2} + camisa {0} + blazer {1}","Suéter fino {1} + pantalón {2}"],Informal:["Jeans + polo {0} + chaqueta {1}","Chinos {2} + camiseta {0} + overshirt {1}","Camisa de lino {0} + pantalón {2}"],Streetwear:["Cargo {2} + hoodie {1} + sneakers","Jean holgado + camiseta {0} + bomber {1}","Pantalón de pana {2} + sudadera {0}"],Deportivo:["Jogger {2} + camiseta técnica {0}","Shorts {2} + camiseta {0}","Chándal {1} + sneakers"]}};
-var CATS=["Camiseta","Camisa","Pantalón","Short","Falda","Vestido","Abrigo","Calzado"],MAXI=12;
+var CATS=["Camiseta","Camisa","Pantalón","Short","Falda","Vestido","Abrigo","Calzado"],MAXI=12,COLS=["Blanco","Negro","Gris","Beige","Café","Rojo","Rosa","Naranja","Amarillo","Verde","Azul","Morado"];
 var GSVG='<svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
 var LOGO='<svg viewBox="0 0 96 96"><rect width="96" height="96" fill="#7a3b2e"/><path d="M48 38v-4a6 6 0 1 1 6 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M48 40 18 66h60z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>';
 var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
@@ -151,9 +152,13 @@ async function askAdv(){var u=U(),b=BODY[u.g][u.body][0],btn=document.getElement
 var r=await ask("Eres una estilista experta. Responde en español, cálida y concreta, máximo 170 palabras, con viñetas cortas. Perfil: "+(u.g==="f"?"mujer":"hombre")+", "+u.years+" años ("+u.age+"), "+u.kg+" kg, "+u.cm+" cm, piel "+SKIN[u.skin][0]+", cuerpo "+b+", prefiere colores "+FAM[u.fam].n+", estilos "+sty(u).join(", ")+". Da: 1) los 3 mejores colores concretos y por qué, 2) colores a evitar, 3) 3 trucos de siluetas para su cuerpo, 4) un accesorio clave. "+(u.age==="menor"?"Es menor de edad: recomendaciones sanas y apropiadas, sin hablar de peso ideal.":"")+" No hables de dietas ni de bajar de peso.");
 btn.disabled=false;btn.textContent="Pedir consejos";if(r){V.txt=r.text;o.textContent=r.text}}
 function closet(){var u=U(),it=u.closet||[];
-var g=it.map(function(x,i){return'<div class="it"><div class="im"><img src="'+x.img+'" alt="'+E(x.cat)+'"></div><button class="x" aria-label="Quitar" onclick="del('+i+')">×</button><select onchange="U().closet['+i+'].cat=this.value;save()">'+CATS.map(function(c){return'<option'+(c===x.cat?' selected':'')+'>'+c+'</option>'}).join("")+'</select></div>'}).join("");
+var fc=V.fc||"",fk=V.fk||"",cats=[],cols=[];
+it.forEach(function(x){if(cats.indexOf(x.cat)<0)cats.push(x.cat);if(x.color&&cols.indexOf(x.color)<0)cols.push(x.color)});
+if(cats.indexOf(fc)<0)fc=V.fc="";if(cols.indexOf(fk)<0)fk=V.fk="";
+var g=it.map(function(x,i){return{x:x,i:i}}).filter(function(o){return(!fc||o.x.cat===fc)&&(!fk||o.x.color===fk)}).map(function(o){var x=o.x,i=o.i;return'<div class="it"><div class="im"><img src="'+x.img+'" alt="'+E(x.cat)+'"></div><button class="x" aria-label="Quitar" onclick="del('+i+')">×</button><select onchange="U().closet['+i+'].cat=this.value;save();R()">'+CATS.map(function(c){return'<option'+(c===x.cat?' selected':'')+'>'+c+'</option>'}).join("")+'</select><div class="cl">'+E(x.color||"Sin color")+'</div></div>'}).join("");
+function chips(arr,key,cur){return'<div class="chips">'+["Todas"].concat(arr).map(function(c){var v=c==="Todas"?"":c;return'<button class="ch'+(cur===v?' on':'')+'" onclick="V.'+key+'=\''+v+'\';R()">'+c+'</button>'}).join("")+'</div>'}
 if(V.combo)return combo();
-return '<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma una foto sobre un fondo liso para mejores resultados.</p>'+
+return '<h1>Tu clóset</h1><p class="s">'+it.length+' de '+MAXI+' prendas. Toma una foto sobre un fondo liso para mejores resultados.</p>'+(it.length>1?chips(cats,"fc",fc)+(cols.length?chips(cols,"fk",fk):''):'')+
 (it.length>=2?'<button class="p" style="margin:0 0 16px" onclick="mix()">✦ Combinaciones</button>':'')+
 '<div class="grid">'+g+(it.length<MAXI?'<label class="add" for="fi"><b>+</b>Añadir prenda</label>':'')+'</div><input id="fi" type="file" accept="image/*" hidden onchange="addIt(this)">'+(V.busy?'<p class="note">Recortando con IA (la primera vez descarga el modelo, ~1 min)…</p>':'')}
 function del(i){U().closet.splice(i,1);save();R()}
@@ -210,9 +215,11 @@ async function smartCut(f,img){try{if(!BGR)BGR=await import("https://cdn.jsdeliv
 async function addIt(inp){var f=inp.files[0];if(!f)return;V.busy=true;R();
 try{var url=URL.createObjectURL(f),img=new Image();await new Promise(function(ok,no){img.onload=ok;img.onerror=no;img.src=url});
 var data=await smartCut(f,img),cat="Camiseta",col="";
-if(SMP){try{var lim=await SMP.limits();if(lim&&lim.images){var r=await SMP.json("Mira la prenda de ropa. Responde SOLO JSON: {\"cat\":una de "+JSON.stringify(CATS)+",\"color\":\"nombre del color en español\"}",{images:[f],modelTier:"quick"});if(r&&CATS.indexOf(r.cat)>=0){cat=r.cat;col=r.color||""}}}catch(e){}}
-var u=U();u.closet=u.closet||[];u.closet.push({img:data,cat:cat,color:col});save();URL.revokeObjectURL(url)}catch(e){toast("No pude leer esa imagen")}
+if(SMP){try{var lim=await SMP.limits();if(lim&&lim.images){var r=await SMP.json("Mira la prenda de ropa. Responde SOLO JSON: {\"cat\":una de "+JSON.stringify(CATS)+",\"color\":una de "+JSON.stringify(COLS)+"}",{images:[f],modelTier:"quick"});if(r&&CATS.indexOf(r.cat)>=0){cat=r.cat;col=r.color}}}catch(e){}}
+if(COLS.indexOf(col)<0){try{col=await colorName(data)}catch(e){col=""}}var u=U();u.closet=u.closet||[];u.closet.push({img:data,cat:cat,color:col});save();URL.revokeObjectURL(url)}catch(e){toast("No pude leer esa imagen")}
 V.busy=false;R()}
+function colorName(url){return new Promise(function(ok,no){var im=new Image();im.onload=function(){var c=document.createElement("canvas");c.width=c.height=40;var x=c.getContext("2d",{willReadFrequently:true});x.drawImage(im,0,0,40,40);var a=x.getImageData(0,0,40,40).data,r=0,g=0,b=0,n=0,i;for(i=0;i<a.length;i+=4)if(a[i+3]>200){r+=a[i];g+=a[i+1];b+=a[i+2];n++}if(!n){no();return}r/=n*255;g/=n*255;b/=n*255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn,h=0,sa=d?d/(1-Math.abs(2*l-1)):0;if(d){if(mx===r)h=((g-b)/d+6)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60}
+var nm;if(l<.16)nm="Negro";else if(l>.9&&sa<.3)nm="Blanco";else if(sa<.13)nm=l>.75?"Blanco":"Gris";else if(h<15||h>=345)nm=l>.7?"Rosa":"Rojo";else if(h<45)nm=l<.38?"Café":(sa<.5&&l>.58?"Beige":"Naranja");else if(h<70)nm=(sa<.4&&l>.6)?"Beige":"Amarillo";else if(h<165)nm="Verde";else if(h<255)nm="Azul";else if(h<290)nm="Morado";else nm="Rosa";ok(nm)};im.onerror=no;im.src=url})}
 function pick(l){return l[Math.floor(Math.random()*l.length)]}
 function mix(){var it=U().closet||[];function by(cs){return it.filter(function(x){return cs.indexOf(x.cat)>=0})}
 var top=by(["Camiseta","Camisa"]),bot=by(["Pantalón","Short","Falda"]),dr=by(["Vestido"]),ab=by(["Abrigo"]),sh=by(["Calzado"]),p=[];
